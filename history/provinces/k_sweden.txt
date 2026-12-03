@@ -274,6 +274,12 @@
 			district = {
 				type = cattle_district
 			}
+			district = {
+				type = tribal_military_district
+				level = 1
+				buildings = {
+				}
+			}
 		}
 	}
 
@@ -774,7 +780,7 @@
 				type = forestry_district
 				level = 4
 				buildings = {
-					lacquerware_workshop_2
+					charcoal_production_2
 				}
 			}
 			district = {
@@ -808,6 +814,12 @@
 		districts = {
 			district = {
 				type = cattle_district
+			}
+			district = {
+				type = tribal_military_district
+				level = 1
+				buildings = {
+				}
 			}
 		}
 	}
@@ -1465,6 +1477,12 @@
 		districts = {
 			district = {
 				type = furs_district
+			}
+			district = {
+				type = tribal_military_district
+				level = 1
+				buildings = {
+				}
 			}
 		}
 	}
@@ -2229,6 +2247,12 @@
 			district = {
 				type = fish_district
 			}
+			district = {
+				type = tribal_military_district
+				level = 1
+				buildings = {
+				}
+			}
 		}
 	}
 
@@ -2813,7 +2837,7 @@
 
 	}
 	930.1.1 = {
-		holding = city_holding
+		holding = castle_holding
 	}
 	1066.1.1 = {
 		culture = swedish
@@ -2822,7 +2846,7 @@
 		province_size = 2
 		districts = {
 			district = {
-				type = city_holding_district
+				type = castle_holding_district
 				level = 2
 			}
 			district = {
@@ -2856,10 +2880,10 @@
 		province_size = 3
 		districts = {
 			district = {
-				type = city_holding_district
+				type = castle_holding_district
 				level = 3
 				buildings = {
-					city_town_watch_2
+					castle_garrison_2
 				}
 			}
 			district = {
@@ -2903,10 +2927,10 @@
 	holding = none
 
 	1066.1.1 = {
-		holding = castle_holding
+		holding = city_holding
 		districts = {
 			district = {
-				type = castle_holding_district
+				type = city_holding_district
 				level = 2
 			}
 			district = {
@@ -2926,11 +2950,11 @@
 	1178.1.1 = {
 		districts = {
 			district = {
-				type = castle_holding_district
+				type = city_holding_district
 				level = 3
 				buildings = {
-					castle_garrison_2
-					castle_training_grounds_2
+					city_town_watch_2
+					city_town_market_2
 				}
 			}
 			district = {
