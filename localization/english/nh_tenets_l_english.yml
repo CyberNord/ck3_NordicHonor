@@ -1,9 +1,9 @@
 ﻿l_english:
  nh_tenet_vighugr_name:0 "Víghugr"
- nh_tenet_vighugr_desc:0 "Religious zeal and readiness for battle fill those who regard war as a sacred duty. Steadfast in faith and fearless in combat, they strive for a place in Valhöll."
+ nh_tenet_vighugr_desc:0 "Our oath to the gods carries us onto the battlefield. Beneath their gaze we shall stand firm when shields break and companions fall. May they find us worthy when the gates of Valhalla open."
  doctrine_parameter_nh_holy_raid_allowed:0 "Allows religious plundering wars when the current rite holds Víghugr as a core tenet."
  doctrine_parameter_nh_forced_conversion_allowed:0 "Allows forced conversion when the current rite holds Víghugr as a core tenet."
- doctrine_parameter_nh_elite_warriors_allowed:0 "Allows the decision “$nh_odinstru_raise_elite_warriors$” when the current rite holds Víghugr as a core tenet."
+ doctrine_parameter_nh_elite_warriors_allowed:0 "Allows “$nh_odinstru_raise_elite_warriors$” and “$nh_odinstru_call_to_arms_decision$” when the current rite holds Víghugr as a core tenet."
  doctrine_parameter_nh_vighugr_foreign_conversion_bonus:0 "+30% county conversion speed against non-Germanic religions through the ruler's council."
  doctrine_parameter_nh_odins_call_available:0 "Enables the once-per-lifetime decision “Heed Odin's Call”."
  nh_follow_odins_call_decision:0 "Heed Odin's Call"
@@ -29,3 +29,4 @@
  nh_odins_call.0005.t:0 "My Faith Holds Firm"
  nh_odins_call.0005.desc:0 "I meet the black bird's gaze and speak the familiar words of my faith. This time, my voice does not falter. The raven tilts its head, then takes flight, its wingbeats fading into the dusk.\n\nI linger at the open window. The questions of the past nights have not simply fallen silent. But I have faced them instead of merely pushing them aside.\n\nWhen I return to my prayer, I understand more clearly why I speak these words."
  nh_odins_call.0005.accept:0 "I know my path."
+ nh_conversion_heritage_factor:0 "Rite and heritage"

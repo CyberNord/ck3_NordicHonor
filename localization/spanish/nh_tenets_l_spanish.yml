@@ -1,9 +1,9 @@
 ﻿l_spanish:
  nh_tenet_vighugr_name:0 "Víghugr"
- nh_tenet_vighugr_desc:0 "El fervor religioso y la disposición al combate animan a quienes consideran la guerra un deber sagrado. Firmes en la fe e intrépidos en la batalla, aspiran a un lugar en Valhöll."
+ nh_tenet_vighugr_desc:0 "Nuestro juramento a los dioses nos lleva al campo de batalla. Bajo su mirada resistiremos cuando los escudos se rompan y caigan nuestros compañeros. Que nos juzguen dignos cuando se abran las puertas del Valhalla."
  doctrine_parameter_nh_holy_raid_allowed:0 "Permite guerras de saqueo religioso cuando el rito actual posee Víghugr como principio fundamental."
  doctrine_parameter_nh_forced_conversion_allowed:0 "Permite la conversión forzosa cuando el rito actual posee Víghugr como principio fundamental."
- doctrine_parameter_nh_elite_warriors_allowed:0 "Permite la decisión «$nh_odinstru_raise_elite_warriors$» cuando el rito actual posee Víghugr como principio fundamental."
+ doctrine_parameter_nh_elite_warriors_allowed:0 "Permite «$nh_odinstru_raise_elite_warriors$» y «$nh_odinstru_call_to_arms_decision$» cuando el rito actual posee Víghugr como principio fundamental."
  doctrine_parameter_nh_vighugr_foreign_conversion_bonus:0 "+30 % de velocidad de conversión de condados de religiones no germánicas mediante el consejo del gobernante."
  doctrine_parameter_nh_odins_call_available:0 "Permite la decisión única «Acudir a la llamada de Odín»."
  nh_follow_odins_call_decision:0 "Acudir a la llamada de Odín"
@@ -29,3 +29,4 @@
  nh_odins_call.0005.t:0 "Mi fe permanece firme"
  nh_odins_call.0005.desc:0 "Sostengo la mirada del ave negra y pronuncio las palabras familiares de mi fe. Esta vez mi voz no vacila. El cuervo inclina la cabeza y alza el vuelo; sus aleteos se pierden en el crepúsculo.\n\nMe quedo un rato junto a la ventana abierta. Las preguntas de las últimas noches no se han acallado sin más. Pero las he afrontado en lugar de apartarlas.\n\nCuando vuelvo a rezar, comprendo mejor por qué pronuncio esas palabras."
  nh_odins_call.0005.accept:0 "Conozco mi camino."
+ nh_conversion_heritage_factor:0 "Rito y herencia"

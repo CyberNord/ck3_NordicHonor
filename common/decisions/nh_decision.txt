@@ -4,6 +4,7 @@ last_duel_decision = {
 	picture = {
     	reference ="gfx/interface/illustrations/decisions/nh_decision_duel.dds"
 	}
+	decision_group_type = nordic_honor
 
 	sort_order = 1
 	selection_tooltip = last_duel_decision_tooltip
@@ -807,6 +808,7 @@ nh_gotland_policy_decision = {
 	picture = {
     	reference ="gfx/interface/illustrations/decisions/nh_gotland_policy_decision.dds"
 	}
+	decision_group_type = nordic_honor
 
 	sort_order = 2
 	selection_tooltip = nh_gotland_policy_decision_tooltip
@@ -989,6 +991,7 @@ nh_iceland_yearly_ting = {
 	picture = {
     	reference ="gfx/interface/illustrations/decisions/nh_iceland_great_ting.dds"
 	}
+	decision_group_type = nordic_honor
 
 	desc = nh_iceland_yearly_ting_desc
 	selection_tooltip = nh_iceland_yearly_ting_tooltip
@@ -1056,235 +1059,5 @@ nh_iceland_yearly_ting = {
 
 	ai_will_do = {
 		base = 100
-	}
-}
-
-# v1.2
-# Odinstru Elite Warriors
-nh_odinstru_raise_elite_warriors = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/nh_decision_call_to_arms.dds"
-	}
-
-	decision_group_type = nordic_honor
-	desc = nh_odinstru_raise_elite_warriors_desc
-	selection_tooltip = nh_odinstru_raise_elite_warriors_tooltip
-
-	sort_order = 1
-
-	ai_check_interval = 60
-
-	is_shown = {
-		is_lowborn = no
-		rite = { rite_has_parameter = nh_elite_warriors_allowed }
-		any_held_title = {
-			tier = tier_county
-		}
-	}
-
-	is_valid = {
-		
-		is_at_war = no
-		piety_level >= 3
-		highest_held_title_tier >= tier_duchy
-		# Fervor belongs to the character's actual faith.
-		faith = { fervor >= 5 }
-
-		custom_description = {
-			text = nh_elite_warriors_holy_sites_requirement
-			faith = { holy_sites_controlled <= 3 }
-		}
-
-		# Not repeatable within cooldown
-		custom_description = {
-			text = nh_elite_warriors_cooldown_requirement
-			NOT = {
-				has_character_flag = nh_elite_warriors_cooldown
-			}
-		}
-
-		OR = {
-			has_trait = zealous
-			has_trait = holy_warrior
-			has_trait = faith_warrior
-			piety_level >= 3
-		}
-	}
-
-	is_valid_showing_failures_only = {
-		is_capable_adult = yes
-		is_imprisoned = no
-	}
-
-	cost = {
-		gold = 100
-		prestige = 1000
-		piety = 500
-	}
-
-	effect = {
-		save_scope_as = actor
-
-		nh_spawn_elite_warriors_effect = yes
-		# One fixed five-point cost for every army package, for players and AI.
-		faith = {
-			change_fervor = {
-				value = -5
-				desc = nh_odinstru_raise_elite_warriors
-			}
-		}
-
-		add_character_modifier = {
-			modifier = nh_blessed_by_odin
-			years = 3
-		}
-
-		dynasty = {
-			add_dynasty_prestige = 50
-		}
-
-		add_character_flag = {
-			flag = nh_elite_warriors_cooldown
-			years = 15
-		}
-
-		trigger_event = {
-			id = nh.2001
-			days = 3
-		}
-	}
-
-	ai_potential = {
-		realm_size >= 5
-		is_at_war = no
-		gold >= 500
-	}
-
-	ai_will_do = {
-		base = 50
-
-		modifier = {
-			add = 50
-			OR = {
-				has_trait = holy_warrior
-				has_trait = faith_warrior
-			}
-		}
-
-		modifier = {
-			add = 30
-			piety_level >= 4
-		}
-
-		modifier = {
-			add = -100
-			gold < 500
-		}
-	}
-}
-
-# Forced Conversion Decision
-nh_odinstru_force_conversion = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/nh_decision_forced_conversion.dds"
-	}
-
-	decision_group_type = nordic_honor
-	desc = nh_odinstru_force_conversion_desc
-	selection_tooltip = nh_odinstru_force_conversion_tooltip
-
-	sort_order = 2
-
-	ai_check_interval = 24
-
-	is_shown = {
-		is_lowborn = no
-		rite = { rite_has_parameter = nh_forced_conversion_allowed }
-		
-		any_held_title = {
-			tier = tier_county
-			NOT = { title_province.faith = root.faith }
-			NOT = { title_province.faith.religion = religion:germanic_religion }
-		}
-	}
-
-	is_valid = {
-		is_at_war = no
-		piety_level >= 2
-
-		# Not on cooldown
-		custom_description = {
-			text = nh_force_conversion_cooldown_requirement
-			NOT = { has_character_flag = nh_force_conversion_cooldown }
-		}
-		
-		custom_description = {
-			text = nh_force_conversion_capital_requirement
-			capital_province.faith = root.faith
-		}
-		
-		custom_description = {
-			text = nh_force_conversion_target_requirement
-			any_held_title = {
-				tier = tier_county
-				NOT = { title_province.faith = root.faith }
-				NOT = { title_province.faith.religion = religion:germanic_religion }
-			}
-		}
-	}
-
-	is_valid_showing_failures_only = {
-		is_capable_adult = yes
-		is_imprisoned = no
-	}
-
-	cost = {
-		prestige = 250
-		piety = 750
-	}
-
-	effect = {
-		save_scope_as = actor
-		
-		trigger_event = {
-			id = nh.2010
-		}
-	}
-
-	ai_potential = {
-		realm_size >= 3
-		OR = {
-			has_trait = zealous
-			rite = rite:odinstru_pagan
-		}
-	}
-
-	ai_will_do = {
-		base = 30
-
-		modifier = {
-			add = 60
-			has_trait = zealous
-		}
-
-		modifier = {
-			add = 20
-			has_trait = wrathful
-		}
-
-		modifier = {
-			add = -50
-			has_trait = compassionate
-		}
-
-		modifier = {
-			add = -50
-			has_trait = forgiving
-		}
-
-		modifier = {
-			add = 20
-			rite = rite:odinstru_pagan
-		}
 	}
 }

@@ -13,7 +13,7 @@
  nh_rollo_special_ai_modifier_desc: "The gods favour him on his journey."
 
  nh_odins_blessing_modifier:0 "Odin's Blessing"
- nh_odins_blessing_modifier_desc:0 "The Allfather has granted this character keen insight and words that carry weight. Wisdom and celebrated deeds accompany their path."
+ nh_odins_blessing_modifier_desc:0 "The Allfather seems to untangle the knotted threads of thought. Forgotten counsel takes on new meaning, and a well-considered word may echo through the halls long after it is spoken."
  nh_thors_blessing_modifier:0 "Protected by Thor"
  nh_thors_blessing_modifier_desc:0 "Under the protection of Thor, this character is shielded from harm and gains strength and resilience in battles."
  nh_freyas_blessing_modifier:0 "Blessed by Freya"
@@ -42,11 +42,11 @@
 
 # v1.2 - Forced Conversion
  nh_forced_conversion:0 "Forced Conversion"
- nh_forced_conversion_desc:0 "This county suffers under brutal religious persecution. The population resists the imposed faith, [prosperity|E] growth stagnates, and local levies refuse to muster properly."
+ nh_forced_conversion_desc:0 "Smoke from burned sanctuaries hangs over the farmsteads. Abandoned carts stand on the roads, and those who still know the old prayers speak them only behind closed doors. Fear has gnawed its way to the very hearths."
  nh_religious_oppressor:0 "Religious Oppressor"
- nh_religious_oppressor_desc:0 "This ruler has forcibly converted conquered populations, earning a reputation for religious brutality and tyranny."
+ nh_religious_oppressor_desc:0 "Where this name is spoken, tales follow of broken sanctuaries and forced oaths. In devout halls the deed is praised; behind foreign doors, prayers fall silent when footsteps sound upon the path."
  nh_champion_of_faith:0 "Champion of the Faith"
- nh_champion_of_faith_desc:0 "This zealous defender of Óðinnstrú has proven their devotion through decisive action, earning the respect of the faithful."
+ nh_champion_of_faith_desc:0 "In the halls of Óðinnstrú, this name is spoken with reverence. The faithful see the courage to serve the Allfather even where others recoil from the blood upon the altar."
  approved_conversion_opinion:0 "Approves Forced Conversion"
  forced_conversion_opinion:0 "Forced Conversion of Our Religion"
  nh_conversion_own_rite_opinion:0 "Violence against Fellow Believers"
@@ -58,11 +58,12 @@
 
  # Assembly results and Saxon founding rewards
  nh_old_saxony_conversion_modifier:0 "Restorer of the Old Faith"
- nh_old_saxony_conversion_modifier_desc:0 "The founder leads the religious restoration. Convert Faith in County progresses 300% faster (four times the otherwise applicable rate) while this personal modifier lasts. It expires after 100 years at the latest and is not inherited."
+ nh_old_saxony_conversion_modifier_desc:0 "Old Saxony is ours once more. Now we must win our countrymen to the faith of our ancestors. Beneath the ancient trees, their prayers shall rise again.\n\nWótan is with us!"
 
  # Religious war outcomes
  nh_holy_raid_odins_curse_modifier:0 "Odin's War Curse"
- nh_holy_raid_odins_curse_modifier_desc:0 "For the indicated duration: This ruler bears Odin's wrath after a religious failure: −20 general opinion, −2 monthly piety and −1 monthly legitimacy where applicable. Renewing the curse keeps the later expiry date."
- nh_holy_raid_captives_tt:0 "The victorious attacker imprisons up to three available adult members of the loser's court and five newly generated captives aged 30–50 in the dungeon. The generated captives share the loser's faith, exact rite and culture."
+ nh_holy_raid_odins_curse_modifier_desc:0 "Since this ruler's failure, whispers say the Allfather has been angered. Oaths are spoken hesitantly in the hall, and even familiar faces turn away. Heavy lies Odin's shadow upon this name."
+ nh_holy_raid_captives_tt:0 "The victorious attacker imprisons up to five eligible existing adult members of the loser's court. At most two new captives are added, up to a total of five. New captives are aged 30–50 and share the loser's faith, exact rite and culture; they enter the dungeon."
  nh_rollo_ai_normandy_modifier:0 "Established Rule"
- nh_rollo_ai_normandy_modifier_desc:0 "The ruler has established a firm foothold."
+ nh_rollo_ai_normandy_modifier_desc:0 "Along the coasts of Normandy, the banners hold firm in the wind. The new lords are known in the halls, and at their call men gather, ready to defend the land they have won."
+ nh_mass_conversion_target_rite_opinion:0 "Mass Persecution of Our Rite"

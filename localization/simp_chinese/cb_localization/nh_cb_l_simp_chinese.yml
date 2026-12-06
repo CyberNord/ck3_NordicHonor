@@ -30,7 +30,7 @@
 
  # Outcome terms
  nh_holy_raid_gold_terms_desc:0 "败者向胜者支付以下两项中的较大值：非负月收入的24倍，或可用个人金钱的10%。付款不超过实际可用金钱；没有可用金钱时不付款，这笔赔偿不会产生新债务。"
- nh_holy_raid_full_victory_terms_desc:0 "胜者的信仰获得15个百分点宗教热情，败者的信仰失去5个百分点。\n$nh_holy_raid_gold_terms_desc$\n胜者获得败者宫廷中最多三名可被俘获的18岁及以上成员，以及五名新生成的30至50岁（含两端）俘虏。生成的俘虏拥有败者的信仰、确切礼仪和文化，并按普通囚犯规则关入胜者的地牢。\n败者受到为期9年的$nh_holy_raid_odins_curse_modifier$。领土、头衔和封臣均不会转移。其他常规战争后果与停战仍然适用。\n每次战争正常结束后，同一进攻方在1年内不能再次对同一统治者发动宗教劫掠战争。"
- nh_holy_raid_white_peace_terms_desc:0 "无条件和平对进攻者而言是宗教上的失败：进攻者的信仰失去20个百分点宗教热情，进攻者受到为期3年的$nh_holy_raid_odins_curse_modifier$。防御者信仰的宗教热情不变。不支付额外赔偿，不产生新俘虏，也不转移领土、头衔或封臣。其他常规战争后果与停战仍然适用。\n每次战争正常结束后，同一进攻方在1年内不能再次对同一统治者发动宗教劫掠战争。"
- nh_holy_raid_defense_victory_terms_desc:0 "防守方的信仰获得15点宗教热情，进攻方的信仰失去25点。\n$nh_holy_raid_gold_terms_desc$\n战败的进攻方获得持续9年的$nh_holy_raid_odins_curse_modifier$。防守方不会获得额外的俘虏，普通战俘不受影响。不会转移土地、头衔或封臣。其他常规战争后果与停战协议仍然适用。\n每次战争正常结束后，同一进攻方在1年内不能再次对同一统治者发动宗教劫掠战争。"
- nh_holy_raid_cooldown_tt:0 "你对该统治者上一次宗教劫掠战争结束后必须经过1年。撕毁停战协议也无法绕过此限制。"
+ nh_holy_raid_full_victory_terms_desc:0 "胜者的信仰获得15个百分点宗教热情，败者的信仰失去5个百分点。\n$nh_holy_raid_gold_terms_desc$\n$nh_holy_raid_captives_tt$\n败者受到为期9年的$nh_holy_raid_odins_curse_modifier$。领土、头衔和封臣均不会转移。其他常规战争后果与停战仍然适用。\n$nh_holy_raid_cooldown_tt$"
+ nh_holy_raid_white_peace_terms_desc:0 "无条件和平对进攻者而言是宗教上的失败：进攻者的信仰失去20个百分点宗教热情，进攻者受到为期3年的$nh_holy_raid_odins_curse_modifier$。防御者信仰的宗教热情不变。不支付额外赔偿，不产生新俘虏，也不转移领土、头衔或封臣。其他常规战争后果与停战仍然适用。\n$nh_holy_raid_cooldown_tt$"
+ nh_holy_raid_defense_victory_terms_desc:0 "防守方的信仰获得15点宗教热情，进攻方的信仰失去25点。\n$nh_holy_raid_gold_terms_desc$\n战败的进攻方获得持续9年的$nh_holy_raid_odins_curse_modifier$。防守方不会获得额外的俘虏，普通战俘不受影响。不会转移土地、头衔或封臣。其他常规战争后果与停战协议仍然适用。\n$nh_holy_raid_cooldown_tt$"
+ nh_holy_raid_cooldown_tt:0 "对同一统治者再次发动宗教劫掠战争，须在你上次对其进行的同类战争结束后等待5年。\n\n胜利、战败或无条件和平后，受影响的国家获得3年保护，期间不会遭到新的宗教劫掠战争。若已有一场同类战争针对该国进行，则无法同时再发动这种进攻。\n\n撕毁停战协议不能绕过这些限制。若战争因不再符合条件而结束，只会解除由该场进行中的战争产生的限制；已经生效的等待期限仍然保留。"

@@ -1010,6 +1010,8 @@
 	holding = tribal_holding
 
 	867.1.1 = {
+		faith = odinstru_pagan
+		rite = odinstru_pagan
 		districts = {
 			district = {
 				type = fish_district
@@ -1020,6 +1022,11 @@
 				}
 			}
 		}
+	}
+
+	993.1.2 = {
+		faith = norse_pagan
+		rite = norse_pagan
 	}
 
 	997.1.1 = {
@@ -1178,6 +1185,8 @@
 	holding = tribal_holding
 
 	867.1.1 = {
+		faith = odinstru_pagan
+		rite = odinstru_pagan
 		districts = {
 			district = {
 				type = stone_district
@@ -1189,6 +1198,11 @@
 				}
 			}
 		}
+	}
+
+	993.1.2 = {
+		faith = norse_pagan
+		rite = norse_pagan
 	}
 
 	1020.1.1 = {
@@ -1654,6 +1668,8 @@
 	holding = tribal_holding
 
 	867.1.1 = {
+		faith = odinstru_pagan
+		rite = odinstru_pagan
 		districts = {
 			district = {
 				type = stone_district
@@ -1664,6 +1680,11 @@
 				}
 			}
 		}
+	}
+
+	993.1.2 = {
+		faith = norse_pagan
+		rite = norse_pagan
 	}
 
 	1020.1.1 = {
@@ -1885,11 +1906,18 @@
 	holding = tribal_holding
 
 	867.1.1 = {
+		faith = odinstru_pagan
+		rite = odinstru_pagan
 		districts = {
 			district = {
 				type = fish_district
 			}
 		}
+	}
+
+	993.1.2 = {
+		faith = norse_pagan
+		rite = norse_pagan
 	}
 
 	1020.1.1 = {

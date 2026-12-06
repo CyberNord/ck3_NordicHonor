@@ -18,7 +18,7 @@
  nh_rollo_special_ai_modifier_desc: "The gods favour him on his journey."
 
  nh_odins_blessing_modifier:0 "Odins Segen"
- nh_odins_blessing_modifier_desc:0 "Der Allvater hat diesem Charakter einen klaren Blick und gewichtige Worte geschenkt. Weisheit und ruhmreiche Taten begleiten seinen Weg."
+ nh_odins_blessing_modifier_desc:0 "Der Allvater scheint die wirren Fäden der Gedanken zu ordnen. Vergessener Rat gewinnt neuen Sinn, und manches wohlüberlegte Wort klingt noch lange in den Hallen nach."
  nh_thors_blessing_modifier:0 "Protected by Thor"
  nh_thors_blessing_modifier_desc:0 "Under the protection of Thor, this character is shielded from harm and gains strength and resilience in battles."
  nh_freyas_blessing_modifier:0 "Blessed by Freya"
@@ -45,11 +45,11 @@
  nh_thing_diplomacy_modifier:0 "Sendiherra"
  nh_thing_diplomacy_modifier_desc:0 "By prioritizing diplomacy and forging new alliances, the ruler seeks to establish strong diplomatic ties, secure valuable alliances, and ensure the safety and security of their realm."
  nh_forced_conversion:0 "Gewaltsame Bekehrung"
- nh_forced_conversion_desc:0 "Diese Grafschaft leidet unter erbarmungsloser religiöser Verfolgung. Die Bevölkerung widersetzt sich dem aufgezwungenen Glauben, während Wohlstand und Wehrkraft schwinden."
+ nh_forced_conversion_desc:0 "Über den Höfen hängt der Rauch verbrannter Heiligtümer. Auf den Wegen stehen verlassene Karren, und wer die alten Gebete noch kennt, spricht sie nur hinter verschlossenen Türen. Die Furcht hat sich bis an die Herdfeuer gefressen."
  nh_religious_oppressor:0 "Glaubensunterdrücker"
- nh_religious_oppressor_desc:0 "Dieser Herrscher setzt den eigenen Glauben mit Gewalt durch. Glaubensgenossen mögen diese Entschlossenheit schätzen, Andersgläubige fürchten und verachten sie."
+ nh_religious_oppressor_desc:0 "Wo dieser Name fällt, erzählt man von zerbrochenen Heiligtümern und erzwungenen Eiden. In frommen Hallen wird das Werk gepriesen; hinter fremden Türen verstummen die Gebete, sobald Schritte auf dem Weg zu hören sind."
  nh_champion_of_faith:0 "Streiter des Glaubens"
- nh_champion_of_faith_desc:0 "Dieser eifrige Anhänger Óðinnstrús hat seine Hingabe durch entschlossenes Handeln bewiesen und die Anerkennung der Gläubigen gewonnen."
+ nh_champion_of_faith_desc:0 "In den Hallen Óðinnstrús wird dieser Name mit Ehrfurcht genannt. Die Gläubigen sehen darin den Mut, dem Allvater auch dort zu dienen, wo andere vor dem Blut am Altar zurückweichen."
  approved_conversion_opinion:0 "Billigt die gewaltsame Bekehrung"
  forced_conversion_opinion:0 "Zwangsbekehrung unserer Religion"
  nh_conversion_own_rite_opinion:0 "Gewalt gegen Glaubensbrüder"
@@ -61,11 +61,12 @@
 
  # Assembly results and Saxon founding rewards
  nh_old_saxony_conversion_modifier:0 "Erneuerer des alten Glaubens"
- nh_old_saxony_conversion_modifier_desc:0 "Der Gründer führt die religiöse Erneuerung an. „Gemeinde bekehren“ schreitet mit diesem persönlichen Modifier 300% schneller voran (vierfacher ansonsten geltender Fortschritt). Er endet spätestens nach 100 Jahren und wird nicht vererbt."
+ nh_old_saxony_conversion_modifier_desc:0 "Altsachsen ist wieder unser. Nun müssen wir auch unsere Landsleute für den Glauben der Ahnen gewinnen. Unter den alten Bäumen sollen wieder ihre Gebete erklingen.\n\nWótan ist mit uns!"
 
  # Religious war outcomes
  nh_holy_raid_odins_curse_modifier:0 "Odins Kriegsfluch"
- nh_holy_raid_odins_curse_modifier_desc:0 "Für die angezeigte Dauer: Dieser Herrscher trägt den Zorn Odins nach einem religiösen Misserfolg: −20 allgemeine Meinung, −2 monatliche Frömmigkeit und −1 monatliche Legitimität, sofern diese Mechanik anwendbar ist. Eine erneute Vergabe erhält das spätere Ablaufdatum."
- nh_holy_raid_captives_tt:0 "Der siegreiche Angreifer nimmt bis zu drei verfügbare erwachsene Hofangehörige des Verlierers und fünf neue Gefangene im Alter von 30 bis 50 Jahren in seinen Kerker auf. Die neuen Gefangenen folgen dem Glauben und Ritus des Verlierers und teilen dessen Kultur."
+ nh_holy_raid_odins_curse_modifier_desc:0 "Seit seinem Scheitern munkelt man, dieser Herrscher habe den Allvater erzürnt. In seiner Halle werden Eide mit zögernder Stimme gesprochen, und selbst vertraute Gesichter wenden sich ab. Schwer liegt Odins Schatten auf seinem Namen."
+ nh_holy_raid_captives_tt:0 "Der siegreiche Angreifer nimmt bis zu fünf geeignete vorhandene erwachsene Hofmitglieder des Verlierers gefangen. Hinzu kommen höchstens zwei neue Gefangene, bis insgesamt höchstens fünf erreicht sind. Neue Gefangene sind 30–50 Jahre alt und teilen Glauben, genauen Ritus und Kultur des Verlierers; sie kommen in den Kerker."
  nh_rollo_ai_normandy_modifier:0 "Gefestigte Herrschaft"
- nh_rollo_ai_normandy_modifier_desc:0 "Die Herrschaft hat festen Boden gewonnen."
+ nh_rollo_ai_normandy_modifier_desc:0 "An den Küsten der Normandie stehen die Banner fest im Wind. In den Hallen kennt man die neuen Herren, und auf ihren Ruf sammeln sich Männer, die bereit sind, das errungene Land zu verteidigen."
+ nh_mass_conversion_target_rite_opinion:0 "Massenverfolgung unseres Ritus"

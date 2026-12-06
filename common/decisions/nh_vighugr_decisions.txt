@@ -17,7 +17,15 @@ nh_follow_odins_call_decision = {
 		has_personal_tenet_flag = nh_odins_call_available
 		NOT = { has_character_flag = nh_odins_call_completed }
 	}
-	is_valid = { nh_odins_call_actor_valid_trigger = yes }
+	is_valid = {
+		is_alive = yes
+		is_capable_adult = yes
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_female = no
+			age <= 45
+		}
+	}
 	# Payment and the lifetime flag belong to the final event choice.
 	cost = {}
 	effect = {
@@ -36,5 +44,303 @@ nh_follow_odins_call_decision = {
 	ai_will_do = {
 		base = 0
 		modifier = { add = nh_odins_call_ai_chance_value }
+	}
+}
+
+# v1.2
+# Odinstru Elite Warriors
+nh_odinstru_raise_elite_warriors = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/nh_decision_call_to_arms.dds"
+	}
+
+	decision_group_type = nordic_honor
+	desc = nh_odinstru_raise_elite_warriors_desc
+	selection_tooltip = nh_odinstru_raise_elite_warriors_tooltip
+
+	sort_order = 1
+
+	ai_check_interval = 60
+
+	is_shown = {
+		nh_military_decision_rank_valid_trigger = yes
+		is_lowborn = no
+		rite = { rite_has_parameter = nh_elite_warriors_allowed }
+		faith = { holy_sites_controlled <= 2 }
+		any_held_title = {
+			tier = tier_county
+		}
+	}
+
+	is_valid = {
+
+		nh_military_decision_requirements_trigger = yes
+		# Fervor belongs to the character's actual faith.
+		faith = { fervor >= 5 }
+
+		custom_description = {
+			text = nh_elite_warriors_holy_sites_requirement
+			faith = { holy_sites_controlled <= 2 }
+		}
+
+		# Not repeatable within cooldown
+		custom_description = {
+			text = nh_elite_warriors_cooldown_requirement
+			nh_military_decision_cooldown_ready_trigger = yes
+		}
+
+		OR = {
+			has_trait = zealous
+			has_trait = holy_warrior
+			has_trait = faith_warrior
+			piety_level >= 3
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_capable_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		gold = 250
+		prestige = 1500
+		piety = 750
+	}
+
+	effect = {
+		if = {
+			limit = { nh_military_decision_actor_valid_trigger = yes }
+			save_scope_as = actor
+
+			nh_spawn_elite_warriors_effect = yes
+			# One fixed five-point cost for every army package, for players and AI.
+			faith = {
+				change_fervor = {
+					value = -5
+					desc = nh_odinstru_raise_elite_warriors
+				}
+			}
+
+			add_character_modifier = {
+				modifier = nh_blessed_by_odin
+				years = 3
+			}
+
+			dynasty = {
+				add_dynasty_prestige = 50
+			}
+
+			add_character_flag = {
+				flag = nh_elite_warriors_cooldown
+				years = 25
+			}
+
+			trigger_event = {
+				id = nh.2001
+				days = 3
+			}
+		}
+	}
+
+	ai_potential = {
+		nh_military_decision_rank_valid_trigger = yes
+		realm_size >= 5
+		is_at_war = no
+		gold >= 500
+	}
+
+	ai_will_do = {
+		base = 50
+
+		modifier = {
+			add = 50
+			OR = {
+				has_trait = holy_warrior
+				has_trait = faith_warrior
+			}
+		}
+
+		modifier = {
+			add = 30
+			piety_level >= 4
+		}
+
+		modifier = {
+			add = -100
+			gold < 500
+		}
+	}
+}
+
+# Forced Conversion Decision
+nh_odinstru_force_conversion = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/nh_decision_forced_conversion.dds"
+	}
+
+	decision_group_type = nordic_honor
+	desc = nh_odinstru_force_conversion_desc
+	selection_tooltip = nh_odinstru_force_conversion_tooltip
+
+	sort_order = 2
+
+	ai_check_interval = 24
+
+	is_shown = {
+		is_lowborn = no
+		rite = { rite_has_parameter = nh_forced_conversion_allowed }
+
+		any_held_title = {
+			tier = tier_county
+			NOT = { title_province.faith = root.faith }
+			NOT = { title_province.faith.religion = religion:germanic_religion }
+		}
+	}
+
+	is_valid = {
+		is_at_war = no
+		piety_level >= 2
+
+		# Not on cooldown
+		custom_description = {
+			text = nh_force_conversion_cooldown_requirement
+			NOT = { has_character_flag = nh_force_conversion_cooldown }
+		}
+
+		custom_description = {
+			text = nh_force_conversion_capital_requirement
+			capital_province.faith = root.faith
+		}
+
+		custom_description = {
+			text = nh_force_conversion_target_requirement
+			any_held_title = {
+				tier = tier_county
+				NOT = { title_province.faith = root.faith }
+				NOT = { title_province.faith.religion = religion:germanic_religion }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_capable_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		prestige = 250
+		piety = 750
+	}
+
+	effect = {
+		save_scope_as = actor
+
+		trigger_event = {
+			id = nh.2010
+		}
+	}
+
+	ai_potential = {
+		realm_size >= 3
+		OR = {
+			has_trait = zealous
+			rite = rite:odinstru_pagan
+		}
+	}
+
+	ai_will_do = {
+		base = 30
+
+		modifier = {
+			add = 60
+			has_trait = zealous
+		}
+
+		modifier = {
+			add = 20
+			has_trait = wrathful
+		}
+
+		modifier = {
+			add = -50
+			has_trait = compassionate
+		}
+
+		modifier = {
+			add = -50
+			has_trait = forgiving
+		}
+
+		modifier = {
+			add = 20
+			rite = rite:odinstru_pagan
+		}
+	}
+}
+
+# v1.2.2 - Ruf zu den Waffen
+nh_odinstru_call_to_arms_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/nh_decision_call_to_arms.dds" }
+	decision_group_type = nordic_honor
+	desc = nh_odinstru_call_to_arms_decision_desc
+	selection_tooltip = nh_odinstru_call_to_arms_decision_tooltip
+	sort_order = 1
+	ai_check_interval = 36
+	is_shown = {
+		nh_military_decision_rank_valid_trigger = yes
+		is_lowborn = no
+		rite = { rite_has_parameter = nh_elite_warriors_allowed }
+		faith = { holy_sites_controlled >= 3 }
+		any_held_title = { tier = tier_county }
+	}
+	is_valid = {
+		nh_military_decision_requirements_trigger = yes
+		custom_description = {
+			text = nh_call_to_arms_holy_sites_requirement
+			faith = { holy_sites_controlled >= 3 }
+		}
+		custom_description = {
+			text = nh_call_to_arms_fervor_requirement
+			faith = { fervor >= 2.5 }
+		}
+		custom_description = {
+			text = nh_call_to_arms_cooldown_requirement
+			nh_military_decision_cooldown_ready_trigger = yes
+		}
+		custom_description = {
+			text = nh_call_to_arms_knights_requirement
+			any_knight = { nh_odinstru_knight_eligible_trigger = { RULER = root } }
+		}
+	}
+	cost = { gold = 100 prestige = 750 piety = 500 }
+	effect = {
+		if = {
+			limit = {
+				nh_military_decision_actor_valid_trigger = yes
+				nh_military_decision_cooldown_ready_trigger = yes
+				faith = { holy_sites_controlled >= 3 fervor >= 2.5 }
+				any_knight = { nh_odinstru_knight_eligible_trigger = { RULER = root } }
+			}
+			custom_tooltip = nh_call_to_arms_effects_tt
+			custom_tooltip = nh_call_to_arms_prowess_tt
+			custom_tooltip = nh_call_to_arms_equipment_tt
+			hidden_effect = { nh_odinstru_train_knights_effect = yes }
+			faith = { change_fervor = { value = -2.5 desc = nh_odinstru_call_to_arms_decision } }
+			add_character_modifier = { modifier = nh_blessed_by_odin years = 3 }
+			dynasty ?= { add_dynasty_prestige = 25 }
+			add_martial_lifestyle_xp = 250
+			custom_tooltip = nh_call_to_arms_cooldown_effects_tt
+			hidden_effect = { add_character_flag = { flag = nh_call_to_arms_cooldown years = 10 } }
+		}
+	}
+	ai_potential = {
+		nh_military_decision_actor_valid_trigger = yes
+		any_knight = { nh_odinstru_knight_eligible_trigger = { RULER = root } }
+	}
+	ai_will_do = {
+		base = 50
+		modifier = { add = 50 OR = { has_trait = holy_warrior has_trait = faith_warrior } }
+		modifier = { add = 30 piety_level >= 4 }
 	}
 }

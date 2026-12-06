@@ -1,10 +1,11 @@
-version="1.2.1"
+version="1.2.2"
 tags={
 	"Religion"
 	"Decisions"
 	"Events"
 	"Historical"
 	"Alternative History"
+	"1.21 'Florin'"
 }
 name="Nordic Honor"
 supported_version="1.21.*"

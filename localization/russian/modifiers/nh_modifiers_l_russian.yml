@@ -18,7 +18,7 @@
  nh_rollo_special_ai_modifier_desc: "Боги благоволят ему в его путешествии."
 
  nh_odins_blessing_modifier:0 "Благословение Одина"
- nh_odins_blessing_modifier_desc:0 "Всеотец даровал этому персонажу проницательность и веское слово. Мудрость и славные деяния сопровождают его путь."
+ nh_odins_blessing_modifier_desc:0 "Кажется, Всеотец распутывает спутанные нити мыслей. Забытый совет обретает новый смысл, а взвешенное слово ещё долго отзывается в чертогах."
  nh_thors_blessing_modifier:0 "Под защитой Тора"
  nh_thors_blessing_modifier_desc:0  "Под защитой Тора, этот персонаж защищен от вреда и обретает силу и стойкость в битвах."
  nh_freyas_blessing_modifier:0 "Благословен Фрейей"
@@ -45,11 +45,11 @@
  nh_thing_diplomacy_modifier:0 "Sendiherra (Посол)"
  nh_thing_diplomacy_modifier_desc:0 "Отдавая приоритет дипломатии и создавая новые союзы, правитель стремится установить прочные дипломатические отношения, заключить ценные союзы и обеспечить безопасность своего королевства."
  nh_forced_conversion:0 "Forced Conversion"
- nh_forced_conversion_desc:0 "This county suffers under brutal religious persecution. The population resists the imposed faith, [prosperity|E] growth stagnates, and local levies refuse to muster properly."
+ nh_forced_conversion_desc:0 "Над дворами висит дым сожжённых святилищ. На дорогах стоят брошенные повозки, а те, кто ещё помнит старые молитвы, произносят их лишь за закрытыми дверями. Страх добрался до самых очагов."
  nh_religious_oppressor:0 "Religious Oppressor"
- nh_religious_oppressor_desc:0 "This ruler has forcibly converted conquered populations, earning a reputation for religious brutality and tyranny."
+ nh_religious_oppressor_desc:0 "Где звучит это имя, там рассказывают о разрушенных святилищах и вынужденных клятвах. В благочестивых чертогах содеянное восхваляют; за чужими дверями молитвы смолкают, едва на тропе раздаются шаги."
  nh_champion_of_faith:0 "Champion of the Faith"
- nh_champion_of_faith_desc:0 "This zealous defender of Óðinnstrú has proven their devotion through decisive action, earning the respect of the faithful."
+ nh_champion_of_faith_desc:0 "В чертогах Óðinnstrú это имя произносят с благоговением. Верующие видят в нём отвагу служить Всеотцу даже там, где другие отступают перед кровью на алтаре."
  approved_conversion_opinion:0 "Approves Forced Conversion"
  forced_conversion_opinion:0 "Насильственное обращение нашей религии"
  nh_conversion_own_rite_opinion:0 "Насилие против братьев по вере"
@@ -61,11 +61,12 @@
 
  # Assembly results and Saxon founding rewards
  nh_old_saxony_conversion_modifier:0 "Восстановитель древней веры"
- nh_old_saxony_conversion_modifier_desc:0 "Обращение веры в графстве идёт на 300% быстрее (в четыре раза быстрее применимого темпа). Личный модификатор действует не более 100 лет и не передаётся наследникам."
+ nh_old_saxony_conversion_modifier_desc:0 "Древняя Саксония вновь наша. Теперь предстоит вернуть соотечественников к вере предков. Под старыми деревьями снова должны зазвучать их молитвы.\n\nВотан с нами!"
 
  # Religious war outcomes
  nh_holy_raid_odins_curse_modifier:0 "Военное проклятие Одина"
- nh_holy_raid_odins_curse_modifier_desc:0 "На указанный срок: Этот правитель навлёк гнев Одина религиозной неудачей: −20 к общему мнению, −2 к ежемесячному благочестию и −1 к ежемесячной легитимности, если эта механика применима. Повторное наложение сохраняет более позднюю дату окончания."
- nh_holy_raid_captives_tt:0 "Победивший нападающий заключает в темницу до трёх доступных совершеннолетних придворных побеждённого и пятерых новых пленников в возрасте от 30 до 50 лет. Созданные пленники разделяют веру, точное течение и культуру побеждённого."
+ nh_holy_raid_odins_curse_modifier_desc:0 "После неудачи этого правителя шепчутся, будто Всеотец разгневан. В чертоге нерешительно произносят клятвы, и даже знакомые лица отворачиваются. Тяжела тень Одина, павшая на это имя."
+ nh_holy_raid_captives_tt:0 "Победивший нападающий заключает в темницу до пяти подходящих взрослых из существующего двора проигравшего. Добавляется не более двух новых пленников, всего не более пяти. Новым пленникам 30–50 лет; они разделяют веру, точный обряд и культуру проигравшего."
  nh_rollo_ai_normandy_modifier:0 "Упроченная власть"
- nh_rollo_ai_normandy_modifier_desc:0 "Правитель прочно утвердил свою власть."
+ nh_rollo_ai_normandy_modifier_desc:0 "На берегах Нормандии знамёна твёрдо держатся на ветру. В чертогах знают новых господ, и на их зов собираются люди, готовые защитить завоёванную землю."
+ nh_mass_conversion_target_rite_opinion:0 "Массовое преследование нашего обряда"

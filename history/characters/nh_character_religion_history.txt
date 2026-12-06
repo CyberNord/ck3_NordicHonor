@@ -423,3 +423,53 @@
 		rite = erptru_pagan
 	}
 }
+
+186004 = {
+	name = "RO_gnvaldr"
+	dynasty = 1043303
+	rite = "norse_pagan"
+	culture = "norse"
+	history_override_priority = 1
+	830.1.1 = { birth = "830.1.1" }
+	867.1.1 = {
+		faith = odinstru_pagan
+		rite = odinstru_pagan
+	}
+}
+
+280026 = {
+	name = "Ulfr"
+	rite = norse_pagan
+	culture = norse
+	history_override_priority = 1
+	853.1.1 = { birth = yes }
+	867.1.1 = {
+		faith = odinstru_pagan
+		rite = odinstru_pagan
+	}
+}
+
+186002 = {
+	name = "Grjotgard"
+	dynasty = 1043302
+	rite = "norse_pagan"
+	culture = "norse"
+	history_override_priority = 1
+	790.1.1 = { birth = "790.1.1" }
+	867.1.1 = {
+		faith = odinstru_pagan
+		rite = odinstru_pagan
+	}
+}
+
+280021 = {
+	name = "Magnus"
+	rite = norse_pagan
+	culture = norse
+	history_override_priority = 1
+	841.1.1 = { birth = yes }
+	867.1.1 = {
+		faith = odinstru_pagan
+		rite = odinstru_pagan
+	}
+}

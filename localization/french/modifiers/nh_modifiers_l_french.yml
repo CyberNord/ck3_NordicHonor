@@ -18,7 +18,7 @@
  nh_rollo_special_ai_modifier_desc: "Les dieux le favorisent dans son voyage."
 
  nh_odins_blessing_modifier:0 "Bénédiction d'Odin"
- nh_odins_blessing_modifier_desc:0 "Le Père de tous a accordé à ce personnage un regard éclairé et des paroles de poids. La sagesse et des actes glorieux accompagnent sa route."
+ nh_odins_blessing_modifier_desc:0 "Le Père de toute chose semble démêler les fils enchevêtrés de la pensée. Un conseil oublié prend un sens nouveau, et une parole mûrement pesée résonne longtemps dans les halles."
  nh_thors_blessing_modifier:0 "Protégé par Thor"
  nh_thors_blessing_modifier_desc:0 "Sous la protection de Thor, ce personnage est à l'abri du danger et gagne en force et en résistance lors des combats."
  nh_freyas_blessing_modifier:0 "Béni par Freya"
@@ -45,11 +45,11 @@
  nh_thing_diplomacy_modifier:0 "Sendiherra"
  nh_thing_diplomacy_modifier_desc:0 "En privilégiant la diplomatie et en forgeant de nouvelles alliances, le dirigeant cherche à établir des liens diplomatiques solides, à s'assurer des alliances précieuses et à garantir la sécurité de son royaume."
  nh_forced_conversion:0 "Forced Conversion"
- nh_forced_conversion_desc:0 "This county suffers under brutal religious persecution. The population resists the imposed faith, [prosperity|E] growth stagnates, and local levies refuse to muster properly."
+ nh_forced_conversion_desc:0 "La fumée des sanctuaires brûlés plane sur les fermes. Des charrettes abandonnées encombrent les chemins, et ceux qui connaissent encore les anciennes prières ne les murmurent que derrière des portes closes. La peur s'est glissée jusqu'auprès des foyers."
  nh_religious_oppressor:0 "Religious Oppressor"
- nh_religious_oppressor_desc:0 "This ruler has forcibly converted conquered populations, earning a reputation for religious brutality and tyranny."
+ nh_religious_oppressor_desc:0 "Partout où ce nom est prononcé, on parle de sanctuaires brisés et de serments arrachés. Dans les halles pieuses, on loue cette œuvre ; derrière des portes étrangères, les prières se taisent dès que des pas résonnent sur le chemin."
  nh_champion_of_faith:0 "Champion of the Faith"
- nh_champion_of_faith_desc:0 "This zealous defender of Óðinnstrú has proven their devotion through decisive action, earning the respect of the faithful."
+ nh_champion_of_faith_desc:0 "Dans les halles de l'Óðinnstrú, ce nom est prononcé avec révérence. Les fidèles y voient le courage de servir le Père de toute chose, même là où d'autres reculent devant le sang sur l'autel."
  approved_conversion_opinion:0 "Approves Forced Conversion"
  forced_conversion_opinion:0 "Conversion forcée de notre religion"
  nh_conversion_own_rite_opinion:0 "Violence contre nos coreligionnaires"
@@ -61,11 +61,12 @@
 
  # Assembly results and Saxon founding rewards
  nh_old_saxony_conversion_modifier:0 "Restaurateur de la vieille foi"
- nh_old_saxony_conversion_modifier_desc:0 "La conversion religieuse du comté progresse 300% plus vite (quatre fois le rythme applicable). Ce modificateur personnel expire au plus tard après 100 ans et ne se transmet pas aux héritiers."
+ nh_old_saxony_conversion_modifier_desc:0 "L'ancienne Saxe est de nouveau à nous. Il nous faut maintenant gagner nos compatriotes à la foi de nos ancêtres. Sous les arbres vénérables, leurs prières doivent à nouveau s'élever.\n\nWótan est avec nous !"
 
  # Religious war outcomes
  nh_holy_raid_odins_curse_modifier:0 "Malédiction guerrière d'Odin"
- nh_holy_raid_odins_curse_modifier_desc:0 "Pendant la durée indiquée : Ce dirigeant subit la colère d'Odin après un échec religieux : −20 d'opinion générale, −2 de piété mensuelle et −1 de légitimité mensuelle lorsque cette mécanique s'applique. Une nouvelle attribution conserve la date d'expiration la plus tardive."
- nh_holy_raid_captives_tt:0 "L'attaquant victorieux emprisonne au cachot jusqu'à trois adultes disponibles de la cour du vaincu et cinq nouveaux captifs âgés de 30 à 50 ans. Les captifs créés partagent la foi, le rite exact et la culture du vaincu."
+ nh_holy_raid_odins_curse_modifier_desc:0 "Depuis l'échec de ce souverain, on murmure que le Père de toute chose a été courroucé. Dans sa halle, les serments se prononcent d'une voix hésitante, et même les visages familiers se détournent. L'ombre d'Odin pèse lourdement sur ce nom."
+ nh_holy_raid_captives_tt:0 "L'attaquant victorieux emprisonne jusqu'à cinq adultes admissibles déjà présents à la cour du perdant. Au plus deux nouveaux captifs sont ajoutés, sans dépasser cinq au total. Les nouveaux captifs ont 30 à 50 ans et partagent la foi, le rite exact et la culture du perdant ; ils sont placés au cachot."
  nh_rollo_ai_normandy_modifier:0 "Pouvoir établi"
- nh_rollo_ai_normandy_modifier_desc:0 "Le souverain a solidement établi son autorité."
+ nh_rollo_ai_normandy_modifier_desc:0 "Sur les côtes de Normandie, les bannières tiennent bon dans le vent. Dans les halles, on connaît les nouveaux maîtres ; à leur appel se rassemblent des hommes prêts à défendre les terres conquises."
+ nh_mass_conversion_target_rite_opinion:0 "Persécution massive de notre rite"

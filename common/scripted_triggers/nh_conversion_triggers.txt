@@ -1,4 +1,16 @@
-﻿# Character scope: current eligibility for an existing forced-conversion action.
+﻿# Conversion task scopes: match the native post-conversion rite selection.
+nh_conversion_uses_liege_rite_trigger = {
+	exists = scope:councillor_liege
+	exists = scope:councillor
+	exists = scope:county.faith
+	OR = {
+		scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+		scope:county.faith = scope:councillor_liege.faith
+		scope:councillor.faith = scope:councillor_liege.faith
+	}
+}
+
+# Character scope: current eligibility for an existing forced-conversion action.
 nh_forced_conversion_actor_valid_trigger = {
 	is_alive = yes
 	is_lowborn = no
@@ -19,6 +31,30 @@ nh_forced_conversion_owned_county_trigger = {
 	exists = holder
 	holder = scope:converter
 	exists = title_province
+}
+
+# County scope: only foreign-religion counties can be forcibly converted.
+nh_forced_conversion_mass_targets_valid_trigger = {
+	exists = scope:county_option_1
+	scope:county_option_1 = { nh_forced_conversion_county_valid_trigger = yes }
+	exists = scope:county_option_2
+	scope:county_option_2 = { nh_forced_conversion_county_valid_trigger = yes }
+	NOT = { scope:county_option_2 = scope:county_option_1 }
+	exists = scope:county_option_3
+	scope:county_option_3 = { nh_forced_conversion_county_valid_trigger = yes }
+	NOT = { scope:county_option_3 = scope:county_option_1 }
+	NOT = { scope:county_option_3 = scope:county_option_2 }
+	exists = scope:county_option_4
+	scope:county_option_4 = { nh_forced_conversion_county_valid_trigger = yes }
+	NOT = { scope:county_option_4 = scope:county_option_1 }
+	NOT = { scope:county_option_4 = scope:county_option_2 }
+	NOT = { scope:county_option_4 = scope:county_option_3 }
+	exists = scope:county_option_5
+	scope:county_option_5 = { nh_forced_conversion_county_valid_trigger = yes }
+	NOT = { scope:county_option_5 = scope:county_option_1 }
+	NOT = { scope:county_option_5 = scope:county_option_2 }
+	NOT = { scope:county_option_5 = scope:county_option_3 }
+	NOT = { scope:county_option_5 = scope:county_option_4 }
 }
 
 # County scope: only foreign-religion counties can be forcibly converted.

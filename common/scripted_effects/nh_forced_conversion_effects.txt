@@ -1,0 +1,231 @@
+﻿# Character scope: consequences shared by one complete forced-conversion action.
+nh_forced_conversion_actor_consequences_effect = {
+	add_character_modifier = { modifier = nh_religious_oppressor years = 5 }
+	if = {
+		limit = { rite = rite:odinstru_pagan }
+		add_character_modifier = { modifier = nh_champion_of_faith years = 2 }
+		every_vassal = {
+			limit = { faith = scope:converter.faith }
+			add_opinion = { target = scope:converter modifier = approved_conversion_opinion }
+		}
+	}
+}
+
+nh_forced_conversion_single_action_effect = {
+	if = {
+		limit = {
+			exists = scope:converter
+			scope:converter = root
+			exists = $COUNTY$
+			$COUNTY$ = { nh_forced_conversion_county_valid_trigger = yes }
+		}
+		nh_prepare_conversion_reactions_effect = yes
+		$COUNTY$ = {
+			save_scope_as = target_county
+			nh_capture_conversion_rite_effect = yes
+			nh_convert_county_forced_effect = yes
+		}
+		nh_forced_conversion_actor_consequences_effect = yes
+		faith = { change_fervor = { value = -5 desc = fervor_loss_forced_conversion } }
+		add_character_flag = { flag = nh_force_conversion_cooldown years = 1 }
+		nh_conversion_reactions_effect = yes
+		trigger_event = { id = nh.2012 days = 7 }
+	}
+}
+
+nh_forced_conversion_mass_action_effect = {
+	if = {
+		limit = {
+			exists = scope:converter
+			scope:converter = root
+			nh_forced_conversion_mass_targets_valid_trigger = yes
+		}
+		if = { limit = { is_ai = no } add_prestige = -5000 }
+		nh_prepare_conversion_reactions_effect = yes
+		save_scope_value_as = { name = nh_conversion_mass_action value = yes }
+		scope:county_option_1 = { nh_capture_conversion_rite_effect = yes }
+		scope:county_option_2 = { nh_capture_conversion_rite_effect = yes }
+		scope:county_option_3 = { nh_capture_conversion_rite_effect = yes }
+		scope:county_option_4 = { nh_capture_conversion_rite_effect = yes }
+		scope:county_option_5 = { nh_capture_conversion_rite_effect = yes }
+		scope:county_option_1 = { nh_convert_county_forced_effect = yes }
+		scope:county_option_2 = { nh_convert_county_forced_effect = yes }
+		scope:county_option_3 = { nh_convert_county_forced_effect = yes }
+		scope:county_option_4 = { nh_convert_county_forced_effect = yes }
+		scope:county_option_5 = { nh_convert_county_forced_effect = yes }
+		nh_forced_conversion_actor_consequences_effect = yes
+		faith = { change_fervor = { value = -20 desc = fervor_loss_forced_conversion } }
+		add_character_flag = { flag = nh_force_conversion_cooldown years = 10 }
+		nh_conversion_reactions_effect = yes
+		scope:county_option_5 = { save_scope_as = target_county }
+		trigger_event = { id = nh.2014 days = 66 }
+	}
+}
+
+# Action-local victim rites are captured before any county changes religion.
+nh_prepare_conversion_reactions_effect = {
+	every_in_list = {
+		list = nh_conversion_old_rites
+		remove_from_list = nh_conversion_old_rites
+	}
+	save_scope_value_as = { name = nh_conversion_mass_action value = no }
+}
+
+# County scope; preserves the original rite for the whole action.
+nh_capture_conversion_rite_effect = {
+	title_province.rite = { add_to_list = nh_conversion_old_rites }
+}
+
+# Character scope; only the current action's negative reaction remains.
+nh_apply_forced_conversion_opinion_effect = {
+	if = {
+		limit = { has_opinion_modifier = { target = scope:converter modifier = nh_conversion_own_rite_opinion } }
+		remove_opinion = { target = scope:converter modifier = nh_conversion_own_rite_opinion }
+	}
+	if = {
+		limit = { has_opinion_modifier = { target = scope:converter modifier = nh_conversion_target_rite_opinion } }
+		remove_opinion = { target = scope:converter modifier = nh_conversion_target_rite_opinion }
+	}
+	if = {
+		limit = { has_opinion_modifier = { target = scope:converter modifier = nh_conversion_target_faith_opinion } }
+		remove_opinion = { target = scope:converter modifier = nh_conversion_target_faith_opinion }
+	}
+	if = {
+		limit = { has_opinion_modifier = { target = scope:converter modifier = forced_conversion_opinion } }
+		remove_opinion = { target = scope:converter modifier = forced_conversion_opinion }
+	}
+	if = {
+		limit = { has_opinion_modifier = { target = scope:converter modifier = nh_mass_conversion_target_faith_opinion } }
+		remove_opinion = { target = scope:converter modifier = nh_mass_conversion_target_faith_opinion }
+	}
+	if = {
+		limit = { has_opinion_modifier = { target = scope:converter modifier = nh_mass_conversion_target_religion_opinion } }
+		remove_opinion = { target = scope:converter modifier = nh_mass_conversion_target_religion_opinion }
+	}
+	if = {
+		limit = { has_opinion_modifier = { target = scope:converter modifier = nh_mass_conversion_target_rite_opinion } }
+		remove_opinion = { target = scope:converter modifier = nh_mass_conversion_target_rite_opinion }
+	}
+	add_opinion = { target = scope:converter modifier = $OPINION$ }
+}
+
+# One world pass; exact rite outranks faith and religion, while own rite is exempt.
+nh_conversion_reactions_effect = {
+	every_living_character = {
+		limit = {
+			NOT = { this = scope:converter }
+			NOT = { rite = scope:converter.rite }
+		}
+		save_scope_as = nh_conversion_observer
+		if = {
+			limit = { any_in_list = { list = nh_conversion_old_rites this = scope:nh_conversion_observer.rite } }
+			if = {
+				limit = { scope:nh_conversion_mass_action = yes }
+				nh_apply_forced_conversion_opinion_effect = { OPINION = nh_mass_conversion_target_rite_opinion }
+			}
+			else = { nh_apply_forced_conversion_opinion_effect = { OPINION = nh_conversion_target_rite_opinion } }
+		}
+		else_if = {
+			limit = { any_in_list = { list = nh_conversion_old_rites faith = scope:nh_conversion_observer.faith } }
+			if = {
+				limit = { scope:nh_conversion_mass_action = yes }
+				nh_apply_forced_conversion_opinion_effect = { OPINION = nh_mass_conversion_target_faith_opinion }
+			}
+			else = { nh_apply_forced_conversion_opinion_effect = { OPINION = nh_conversion_target_faith_opinion } }
+		}
+		else_if = {
+			limit = { any_in_list = { list = nh_conversion_old_rites faith.religion = scope:nh_conversion_observer.faith.religion } }
+			if = {
+				limit = { scope:nh_conversion_mass_action = yes }
+				nh_apply_forced_conversion_opinion_effect = { OPINION = nh_mass_conversion_target_religion_opinion }
+			}
+			else = { nh_apply_forced_conversion_opinion_effect = { OPINION = forced_conversion_opinion } }
+		}
+	}
+	every_in_list = { list = nh_conversion_old_rites remove_from_list = nh_conversion_old_rites }
+	clear_saved_scope = nh_conversion_observer
+	clear_saved_scope = nh_conversion_mass_action
+}
+
+# v1.2 - Forced Conversion Effect
+# County scope; caller supplies scope:converter. Named scopes must survive the
+# province/character iterators and delayed outcome events without relying on PREV.
+nh_convert_county_forced_effect = {
+	if = {
+		limit = { nh_forced_conversion_county_valid_trigger = yes }
+
+		title_province.faith = {
+			save_scope_as = nh_converted_county_old_faith
+		}
+
+		# Convert county and all holdings
+		set_county_rite = scope:converter.rite
+
+		if = {
+			limit = {
+				exists = scope:nh_conversion_mass_action
+				scope:nh_conversion_mass_action = yes
+			}
+			# Compute an integer target before changing the county prosperity.
+			change_prosperity_level = {
+				value = prosperity_level
+				multiply = 0.5
+				floor = yes
+				subtract = prosperity_level
+			}
+		}
+		else_if = {
+			limit = { scope:converter.rite = rite:odinstru_pagan }
+			change_prosperity_level = {
+				subtract = { value = prosperity_level multiply = 0.15 }
+			}
+		}
+		else = {
+			change_prosperity_level = {
+				subtract = { value = prosperity_level multiply = 0.20 }
+			}
+		}
+
+		add_county_modifier = {
+			modifier = nh_forced_conversion
+			years = 10
+		}
+
+		scope:converter = {
+			# Dread is an immediate effect, not a persistent modifier field.
+			add_dread = minor_dread_gain
+
+		}
+
+		# Imprison heretics
+		every_county_province = {
+			every_character_in_location = {
+				limit = {
+					NOT = { faith = scope:converter.faith }
+					NOT = { this = scope:converter }
+					is_alive = yes
+					is_imprisoned = no
+					is_ruler = no
+				}
+				save_scope_as = nh_conversion_prisoner
+				scope:converter = {
+					imprison = {
+						target = scope:nh_conversion_prisoner
+						type = house_arrest
+					}
+				}
+			}
+		}
+
+		# Odinstru bonus
+		if = {
+			limit = { scope:converter.rite = rite:odinstru_pagan }
+			scope:converter = {
+				add_dread = minor_dread_gain
+
+
+			}
+		}
+
+	}
+}

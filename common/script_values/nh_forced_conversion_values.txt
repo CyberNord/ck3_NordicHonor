@@ -1,0 +1,13 @@
+﻿# Character scope: combine trait-dependent raw stress into one amount, capped at 100.
+nh_mass_conversion_stress_value = {
+	value = 0
+	if = {
+		limit = { NOR = { has_trait = sadistic has_trait = lunatic } }
+		add = 150
+	}
+	if = {
+		limit = { has_trait = zealous NOT = { has_trait = sadistic } }
+		add = 75
+	}
+	max = 100
+}

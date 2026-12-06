@@ -73,6 +73,30 @@ nh_holy_raid_access_trigger = {
 }
 
 # CB scope: only the same attacker's recently completed target wars block declaration.
+nh_holy_raid_new_war_ready_trigger = {
+	nh_holy_raid_cooldown_ready_trigger = yes
+	scope:defender = {
+		NOT = {
+			any_held_title = {
+				OR = {
+					has_variable = nh_holy_raid_realm_cooldown
+					AND = {
+						exists = var:nh_holy_raid_active_war
+						var:nh_holy_raid_active_war = { using_cb = nh_holy_conquest_cb }
+					}
+				}
+			}
+		}
+		NOT = {
+			any_character_war = {
+				using_cb = nh_holy_conquest_cb
+				primary_defender = scope:defender
+			}
+		}
+	}
+}
+
+# CB scope: the existing personal target list is read without changing old expiries.
 nh_holy_raid_cooldown_ready_trigger = {
 	scope:attacker = {
 		trigger_if = {
@@ -81,5 +105,21 @@ nh_holy_raid_cooldown_ready_trigger = {
 				is_target_in_variable_list = { name = nh_holy_raid_recent_targets target = scope:defender }
 			}
 		}
+	}
+}
+
+# Character scope: an available adult member of the losing ruler's own court.
+nh_holy_raid_real_captive_trigger = {
+	is_alive = yes
+	age >= 18
+	this != scope:nh_holy_raid_loser
+	court_owner = scope:nh_holy_raid_loser
+	is_available_quick = {
+		alive = yes
+		imprisoned = no
+		hostage = no
+		travel = no
+		activity = no
+		in_army = no
 	}
 }

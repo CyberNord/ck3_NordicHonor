@@ -4,7 +4,7 @@
  germanic_religion_adj:0 "Germanic"
  germanic_religion_adherent:0 "Germanic pagan"
  germanic_religion_adherent_plural:0 "Germanic pagans"
- germanic_religion_desc:0 "The Germanic traditions honor the old gods through sacred places, ancestral customs, and rites passed down across northern and western Europe."
+ germanic_religion_desc:0 "Along the northern coasts and in the ancient lands of the west, the names of the gods pass from hearth to hearth. Sacred groves, places of sacrifice and ancestral graves bind the living to those who came before them.\n\nNames and customs change from land to land. Yet everywhere the old stories recall to whom people swore their oaths, and whose favour they feared to lose."
 
 # Holysites
  holy_site_lejre_name:0 "Lejre"
@@ -44,7 +44,7 @@
  odinstru_pagan_DeathDeityHerHim:0 "him"
  erptru_pagan_DeathDeityHerHim:0 "him"
  special_faith_no_special_heritage_name:0 "None"
- special_faith_no_special_heritage_desc: "We walk our own path, claiming neither special kinship nor inherited enmity with the other northern traditions."
+ special_faith_no_special_heritage_desc: "We guard the stories of our ancestors and speak the prayers they left us. Other halls have songs of their own. Whether their lords welcome us as guests or meet us with drawn swords, their deeds will tell."
 
  special_faith_christian_heritage_name:0 "Christian Acceptance"
  special_faith_christian_heritage_desc: "A marriage need not silence the old gods. An understanding with our Christian neighbors may join our families while each keeps their faith."
@@ -57,7 +57,7 @@
  irminsul_pagan_adj:0 "Irminsūl"
  irminsul_pagan_adherent:0 "Irminsūl adherent"
  irminsul_pagan_adherent_plural:0 "Irminsūl adherents"
- irminsul_pagan_desc:0 "Irminsūl honors Wótan and the old gods of the continental Saxons. Sacred groves, offerings and ancestral bonds sustain its communities."
+ irminsul_pagan_desc:0 "Beneath the ancient trees of Saxony, Wótan's name is called. Here people bring their gifts to the gods and remember the ancestors whose paths they still follow.\n\nThe groves are places of prayer and remembrance. Whoever swears an oath there knows an obligation to the ancestors as well as to the living who stand beneath the branches."
  
  irminsul_pagan_old:0 "Old Irminsūl"
  irminsul_pagan_old_adj:0 "Old Irminsūl"
@@ -91,7 +91,7 @@
  ginnregla_pagan_adj:0 "Gíñnregla"
  ginnregla_pagan_adherent:0 "Gíñnregla adherent"
  ginnregla_pagan_adherent_plural:0 "Gíñnregla adherents"
- ginnregla_pagan_desc:0 "Gíñnregla joins the old gods with the customs of Iceland. The stars, communal assemblies and peaceful coexistence guide its followers."
+ ginnregla_pagan_desc:0 "Above Iceland's dark coasts, the stars shine clear. In their course, the followers of Gíñnregla seek order, while at their hearths they preserve the names of the old gods.\n\nAt the Thing, neighbours gather who must still live together after a quarrel. Beneath this wide sky, a considered word and a peace upheld count for much."
  
  ginnregla_pagan_old:0 "Old Gíñnregla"
  ginnregla_pagan_old_adj:0 "Old Gíñnregla"
@@ -110,7 +110,7 @@
  natturugudtruar_pagan_adj:0 "Landvætti"
  natturugudtruar_pagan_adherent:0 "Landvætti adherent"
  natturugudtruar_pagan_adherent_plural:0 "Landvætti adherents"
- natturugudtruar_pagan_desc:0 "Landvætti honors the gods and the spirits of the land. Norse and Finno-Ugric customs bring together nature worship, witchcraft and respect for ancestors."
+ natturugudtruar_pagan_desc:0 "To enter the forest, the followers of Landvætti believe, is to pass the dwellings of hidden powers. In the water, among rocks and beneath old roots, the faithful feel the spirits close.\n\nNorse prayers and the magic of their Finno-Ugric neighbours belong here to the same tradition. People honour the gods, respect the spirits of the land and remember the ancestors who lived on these shores before them."
  
  natturugudtruar_pagan_old:0 "Old Landvætti"
  natturugudtruar_pagan_old_adj:0 "Old Landvætti"
@@ -122,7 +122,7 @@
  odinstru_pagan_adj:0 "Óðinnstrú"
  odinstru_pagan_adherent:0 "Óðinnstrú adherent"
  odinstru_pagan_adherent_plural:0 "Óðinnstrú adherents"
- odinstru_pagan_desc:0 "Óðinnstrú especially venerates Odin and Tyr. Its followers seek divine favor in battle and an honorable place in Valhalla."
+ odinstru_pagan_desc:0 "Before battle, Odin and Tyr are called upon. The followers of Óðinnstrú carry their oaths where shields splinter and no companion can promise another dawn.\n\nIn the courage of the steadfast, they hope to recognise their gods' favour. Those who fall with honour shall hear their names again in the halls of Valhalla."
  
  odinstru_pagan_old:0 "Old Óðinnstrú"
  odinstru_pagan_old_adj:0 "Old Óðinnstrú"
@@ -134,7 +134,7 @@
  erptru_pagan_adj:0 "Erþtrú"
  erptru_pagan_adherent:0 "Erþtrú adherent"
  erptru_pagan_adherent_plural:0 "Erþtrú adherents"
- erptru_pagan_desc:0 "Erþtrú joins Norse gods with the customs of Baltic and Slavic neighbors. Nature, fertility and ancestral wisdom shape its traditions."
+ erptru_pagan_desc:0 "In the lands of Erþtrú, the northern gods meet the old customs of Baltic and Slavic neighbours. Different prayers are spoken over the same earth when seed is sown and people hope for a good harvest.\n\nWhat the ancestors handed down is shared at the hearths. Their wisdom accompanies a life that depends upon thriving fields and the forces of nature."
  
  erptru_pagan_old:0 "Old Erþtrú"
  erptru_pagan_old_adj:0 "Old Erþtrú"
@@ -167,7 +167,7 @@
  forn_sidr_pagan_adj:0 "Forn Siðr"
  forn_sidr_pagan_adherent:0 "Forn Siðr adherent"
  forn_sidr_pagan_adherent_plural:0 "Forn Siðr adherents"
- forn_sidr_pagan_desc:0 "Forn Siðr preserves Anglo-Saxon and Jutish traditions. Reverence for Wōden, sacred nature and communal festivals joins the living with their ancestors."
+ forn_sidr_pagan_desc:0 "Among the Anglo-Saxons and Jutes, Wōden's name and the stories of the ancestors endure. In sacred groves, people seek the gods' presence; at shared feasts, they remember those whose places by the fire stand empty.\n\nThus Forn Siðr reaches beyond a single life. Children grow up with the names of the dead, whose stories accompany them into old age."
 
 # Faith and main-rite display names use the same identity.
  nh_rite_norse_pagan:0 "$norse_pagan$"
@@ -183,7 +183,7 @@
  norse_pagan_adj:0 "Æsirtrú"
  norse_pagan_adherent:0 "Æsirtrú adherent"
  norse_pagan_adherent_plural:0 "Æsirtrú adherents"
- norse_pagan_desc:0 "Æsirtrú honors the Æsir, the Vanir and the inherited customs of the North. Offerings and festivals bind the community to its gods."
+ norse_pagan_desc:0 "In the northern halls, the names of the Æsir and Vanir ring out. Gifts are offered, stories told and feasts held, as the ancestors did before.\n\nIn Æsirtrú, these customs carry the faith through the turning years. Those who stand before the gods with their kin join a long line of people who sought hope, comfort and aid here."
  norse_pagan_old:0 "Old Æsirtrú"
  norse_pagan_old_adj:0 "Old Æsirtrú"
  norse_pagan_old_adherent:0 "Old Æsirtrú adherent"
@@ -221,7 +221,7 @@
  gothic_pagan_adj:0 "Gothic"
  gothic_pagan_adherent:0 "Gothic adherent"
  gothic_pagan_adherent_plural:0 "Gothic adherents"
- gothic_pagan_desc:0 "Gothic preserves the pre-Christian traditions of the Goths. Steadfast warriors, sacrificial festivals and reverence for ancestors define this extinct faith."
+ gothic_pagan_desc:0 "Gothic preserves the memory of the Goths' pre-Christian tradition. Once their warriors called upon the old gods, gathered for sacrificial feasts and remembered the ancestors whose names they carried onward.\n\nThe fires of this faith have long gone out. What remains is the memory of a people who sought to prove their courage and loyalty before the eyes of the gods."
 
 # Honorable Death
  nh_honorable_death_name:0 "Honorable Death"

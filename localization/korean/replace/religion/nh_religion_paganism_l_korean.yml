@@ -4,7 +4,7 @@
  germanic_religion_adj:0 "게르만"
  germanic_religion_adherent:0 "게르만 신자"
  germanic_religion_adherent_plural:0 "게르만 신자"
- germanic_religion_desc:0 "게르만 전통은 북유럽과 서유럽의 성지와 조상들의 관습을 통해 옛 신들을 공경합니다."
+ germanic_religion_desc:0 "북녘 해안과 서쪽의 오랜 땅에서는 신들의 이름이 화롯가에서 화롯가로 전해진다. 신성한 숲과 제사터, 조상들의 무덤이 산 자와 앞서 살았던 이들을 이어 준다.\n\n땅이 바뀌면 이름과 풍습도 달라진다. 하지만 어디서나 옛이야기는 사람들이 누구에게 맹세했고 누구의 은총을 잃을까 두려워했는지 일깨워 준다."
 
 # Holysites
  holy_site_lejre_name:0 "Lejre"
@@ -44,7 +44,7 @@
  erptru_pagan_DeathDeityHerHim:0 "him"
 
  special_faith_no_special_heritage_name:0 "None"
- special_faith_no_special_heritage_desc: "We walk our own path, claiming neither special kinship nor inherited enmity with the other northern traditions."
+ special_faith_no_special_heritage_desc: "우리는 조상들의 이야기를 지키고 그들이 남긴 기도를 읊는다. 다른 전당에는 그들만의 노래가 있다. 그 주인들이 우리를 손님으로 맞을지, 칼을 뽑아 들고 마주할지는 그들의 행동이 말해 줄 것이다."
 
  special_faith_christian_heritage_name:0 "Christian Acceptance"
  special_faith_christian_heritage_desc: "A marriage need not silence the old gods. An understanding with our Christian neighbors may join our families while each keeps their faith."
@@ -57,7 +57,7 @@
  irminsul_pagan_adj:0 "Irminsūl"
  irminsul_pagan_adherent:0 "Irminsūl 신자"
  irminsul_pagan_adherent_plural:0 "Irminsūl 신자들"
- irminsul_pagan_desc:0 "Irminsūl은 대륙 색슨족의 보탄과 옛 신들을 기린다. 신성한 숲, 공물과 선조와의 유대가 공동체를 지탱한다."
+ irminsul_pagan_desc:0 "작센의 오래된 나무 아래에서 보탄의 이름을 부른다. 사람들은 그곳에 신들을 위한 선물을 가져오고, 자신들이 아직도 따르는 길을 먼저 걸었던 조상들을 기린다.\n\n숲은 기도와 기억의 장소다. 그곳에서 맹세하는 이는 조상들에게도, 가지 아래 함께 선 산 자들에게도 의무를 진다는 것을 안다."
  
  irminsul_pagan_old:0 "옛 Irminsūl"
  irminsul_pagan_old_adj:0 "옛 Irminsūl"
@@ -91,7 +91,7 @@
  ginnregla_pagan_adj:0 "Gíñnregla"
  ginnregla_pagan_adherent:0 "Gíñnregla 신자"
  ginnregla_pagan_adherent_plural:0 "Gíñnregla 신자들"
- ginnregla_pagan_desc:0 "Gíñnregla는 옛 신들과 아이슬란드의 관습을 잇는다. 별의 지혜, 공동 집회와 평화로운 공존이 신자들을 이끈다."
+ ginnregla_pagan_desc:0 "아이슬란드의 어두운 해안 위로 별들이 또렷이 빛난다. Gíñnregla의 신자들은 별의 움직임에서 질서를 찾고, 화롯가에서는 옛 신들의 이름을 지켜 간다.\n\n팅에는 다툼 뒤에도 함께 살아야 하는 이웃들이 모인다. 드넓은 하늘 아래에서는 신중한 말 한마디와 지켜 낸 평화가 큰 무게를 지닌다."
  
  ginnregla_pagan_old:0 "옛 Gíñnregla"
  ginnregla_pagan_old_adj:0 "옛 Gíñnregla"
@@ -110,7 +110,7 @@
  natturugudtruar_pagan_adj:0 "Landvætti"
  natturugudtruar_pagan_adherent:0 "Landvætti 신자"
  natturugudtruar_pagan_adherent_plural:0 "Landvætti 신자들"
- natturugudtruar_pagan_desc:0 "Landvætti는 신들과 땅의 정령들을 기린다. 북유럽과 핀우그리아의 관습은 자연 숭배, 주술과 선조에 대한 존경을 아우른다."
+ natturugudtruar_pagan_desc:0 "Landvætti의 신자들에게 숲에 든다는 것은 숨은 힘들이 머무는 곳을 지난다는 뜻이다. 물속과 바위 사이, 오래된 뿌리 아래에서 신자들은 정령들이 가까이 있음을 느낀다.\n\n북방의 기도와 핀우그르 이웃들의 주술은 이곳에서 하나의 전통을 이룬다. 사람들은 신들을 섬기고 땅의 정령을 존중하며, 이 해안에 먼저 살았던 조상들을 기억한다."
  
  natturugudtruar_pagan_old:0 "옛 Landvætti"
  natturugudtruar_pagan_old_adj:0 "옛 Landvætti"
@@ -122,7 +122,7 @@
  odinstru_pagan_adj:0 "Óðinnstrú"
  odinstru_pagan_adherent:0 "Óðinnstrú 신자"
  odinstru_pagan_adherent_plural:0 "Óðinnstrú 신자들"
- odinstru_pagan_desc:0 "Óðinnstrú는 특히 오딘과 티르를 숭배한다. 신자들은 전투에서 신의 은총을 구하며 발할라의 명예로운 자리를 바란다."
+ odinstru_pagan_desc:0 "싸움에 앞서 오딘과 티르의 이름을 부른다. Óðinnstrú의 신자들은 방패가 산산이 부서지고 어느 동료도 다음 아침을 약속할 수 없는 곳으로 맹세를 가져간다.\n\n그들은 굳건히 버티는 용기에서 신들의 은총을 찾고자 한다. 명예롭게 쓰러진 이는 발할라의 전당에서 다시 자신의 이름을 듣게 되리라."
  
  odinstru_pagan_old:0 "옛 Óðinnstrú"
  odinstru_pagan_old_adj:0 "옛 Óðinnstrú"
@@ -134,7 +134,7 @@
  erptru_pagan_adj:0 "Erþtrú"
  erptru_pagan_adherent:0 "Erþtrú 신자"
  erptru_pagan_adherent_plural:0 "Erþtrú 신자들"
- erptru_pagan_desc:0 "Erþtrú는 북유럽 신들과 발트 및 슬라브 이웃의 관습을 결합한다. 자연, 풍요와 선조의 지혜가 신앙의 바탕이다."
+ erptru_pagan_desc:0 "Erþtrú의 땅에서는 북방의 신들이 발트와 슬라브 이웃들의 옛 풍습을 만난다. 씨앗을 뿌리고 풍년을 바랄 때 같은 땅 위로 서로 다른 기도가 울린다.\n\n조상들이 남긴 것은 화롯가에서 전해진다. 그들의 지혜는 들판의 결실과 자연의 힘에 기대어 사는 삶과 함께한다."
  
  erptru_pagan_old:0 "옛 Erþtrú"
  erptru_pagan_old_adj:0 "옛 Erþtrú"
@@ -167,7 +167,7 @@
  forn_sidr_pagan_adj:0 "Forn Siðr"
  forn_sidr_pagan_adherent:0 "Forn Siðr 신자"
  forn_sidr_pagan_adherent_plural:0 "Forn Siðr 신자들"
- forn_sidr_pagan_desc:0 "Forn Siðr는 앵글로색슨과 유트의 전통을 보존한다. 워덴과 신성한 자연에 대한 경외, 공동 축제가 산 자와 선조를 잇는다."
+ forn_sidr_pagan_desc:0 "앵글로색슨인과 유트인들은 보덴의 이름과 조상들의 이야기를 지켜 간다. 신성한 숲에서는 신들의 곁에 다가가고자 하며, 함께하는 축제에서는 불가의 자리를 비운 이들을 기린다.\n\n이렇듯 Forn Siðr는 한 사람의 삶을 넘어 이어진다. 아이들은 죽은 이들의 이름을 들으며 자라고, 그들의 이야기는 노년까지 곁에 남는다."
 
 # Faith and main-rite display names use the same identity.
  nh_rite_norse_pagan:0 "$norse_pagan$"
@@ -183,7 +183,7 @@
  norse_pagan_adj:0 "Æsirtrú"
  norse_pagan_adherent:0 "Æsirtrú 신자"
  norse_pagan_adherent_plural:0 "Æsirtrú 신자들"
- norse_pagan_desc:0 "Æsirtrú는 에시르와 바니르, 북방에서 이어져 온 관습을 기린다. 공물과 축제는 공동체와 신들을 이어 준다."
+ norse_pagan_desc:0 "북방의 전당에서는 아스 신족과 반 신족의 이름이 울린다. 조상들이 그랬듯 선물을 바치고 이야기를 나누며 축제를 연다.\n\nÆsirtrú에서는 이런 풍습이 흐르는 세월 속에서 신앙을 이어 준다. 가까운 이들과 신들 앞에 서는 사람은 이곳에서 희망과 위안, 도움을 찾았던 긴 행렬의 뒤를 잇는다."
  norse_pagan_old:0 "옛 Æsirtrú"
  norse_pagan_old_adj:0 "옛 Æsirtrú"
  norse_pagan_old_adherent:0 "옛 Æsirtrú 신자"
@@ -221,7 +221,7 @@
  gothic_pagan_adj:0 "Gutþiuda"
  gothic_pagan_adherent:0 "Gutþiuda 신자"
  gothic_pagan_adherent_plural:0 "Gutþiuda 신자들"
- gothic_pagan_desc:0 "Gutþiuda는 고트족의 기독교 이전 전통을 보존한다. 굳건한 전사, 희생 의례와 조상 숭배가 이 사라진 신앙의 특징이다."
+ gothic_pagan_desc:0 "Gutþiuda는 고트인들의 기독교 이전 전통을 기억한다. 한때 그들의 전사들은 옛 신들을 부르고 제사의 잔치에 모였으며, 이름을 후세에 전할 조상들을 기렸다.\n\n이 신앙의 불은 오래전에 꺼졌다. 신들의 눈앞에서 용기와 충성을 증명하려 했던 공동체의 기억만 남아 있다."
 
 # Honorable Death
  nh_honorable_death_name:0 "명예로운 죽음"

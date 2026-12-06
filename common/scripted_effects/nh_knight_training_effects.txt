@@ -1,0 +1,314 @@
+﻿# Clear only this action's saved report scopes.
+nh_odinstru_clear_training_report_effect = {
+	clear_saved_scope = nh_training_result
+	clear_saved_scope = nh_training_xp
+	clear_saved_scope = nh_training_prowess_granted
+	clear_saved_scope = nh_trained_knight_1
+	clear_saved_scope = nh_training_result_1
+	clear_saved_scope = nh_training_xp_1
+	clear_saved_scope = nh_trained_knight_2
+	clear_saved_scope = nh_training_result_2
+	clear_saved_scope = nh_training_xp_2
+	clear_saved_scope = nh_trained_knight_3
+	clear_saved_scope = nh_training_result_3
+	clear_saved_scope = nh_training_xp_3
+	clear_saved_scope = nh_trained_knight_4
+	clear_saved_scope = nh_training_result_4
+	clear_saved_scope = nh_training_xp_4
+	clear_saved_scope = nh_trained_knight_5
+	clear_saved_scope = nh_training_result_5
+	clear_saved_scope = nh_training_xp_5
+	clear_saved_scope = nh_training_gear_owner
+	clear_saved_scope = nh_training_new_weapon
+	clear_saved_scope = nh_training_new_armor
+	clear_saved_scope = nh_training_weapon_1
+	clear_saved_scope = nh_training_armor_1
+	clear_saved_scope = nh_training_weapon_2
+	clear_saved_scope = nh_training_armor_2
+	clear_saved_scope = nh_training_weapon_3
+	clear_saved_scope = nh_training_armor_3
+	clear_saved_scope = nh_training_weapon_4
+	clear_saved_scope = nh_training_armor_4
+	clear_saved_scope = nh_training_weapon_5
+	clear_saved_scope = nh_training_armor_5
+}
+
+# Character scope; only called when the recipient owns no weapon.
+nh_odinstru_create_training_weapon_effect = {
+	create_artifact = {
+		name = $NAME$
+		description = nh_training_weapon_desc
+		type = $TYPE$
+		visuals = $TYPE$
+		quality = 30
+		wealth = 30
+		modifier = artifact_prowess_3_modifier
+		save_scope_as = nh_training_new_weapon
+		history = { type = created actor = scope:nh_knight_training_ruler recipient = scope:nh_training_gear_owner }
+	}
+	if = {
+		limit = { exists = scope:nh_training_new_weapon }
+		scope:nh_training_new_weapon = {
+			set_variable = { name = quality value = 30 }
+			set_variable = { name = wealth value = 30 }
+			equip_artifact_to_owner = yes
+		}
+	}
+}
+
+# Fill missing owned inventory categories without replacing existing equipment.
+nh_odinstru_provision_knight_effect = {
+	clear_saved_scope = nh_training_new_weapon
+	clear_saved_scope = nh_training_new_armor
+	save_scope_as = nh_training_gear_owner
+	if = {
+		limit = { NOT = { any_character_artifact = { artifact_slot_type = primary_armament } } }
+		random_list = {
+			1 = { nh_odinstru_create_training_weapon_effect = { TYPE = spear NAME = nh_training_spear_name } }
+			1 = { nh_odinstru_create_training_weapon_effect = { TYPE = sword NAME = nh_training_sword_name } }
+			1 = { nh_odinstru_create_training_weapon_effect = { TYPE = axe NAME = nh_training_axe_name } }
+		}
+	}
+	if = {
+		limit = { NOT = { any_character_artifact = { artifact_slot_type = armor } } }
+		create_artifact = {
+			name = nh_training_armor_name
+			description = nh_training_armor_desc
+			type = armor_mail
+			visuals = armor
+			quality = 30
+			wealth = 30
+			modifier = artifact_prowess_3_modifier
+			save_scope_as = nh_training_new_armor
+			history = { type = created actor = scope:nh_knight_training_ruler recipient = scope:nh_training_gear_owner }
+		}
+		if = {
+			limit = { exists = scope:nh_training_new_armor }
+			scope:nh_training_new_armor = {
+				set_variable = { name = quality value = 30 }
+				set_variable = { name = wealth value = 30 }
+				equip_artifact_to_owner = yes
+			}
+		}
+	}
+}
+
+# Character scope: one weighted improvement from the currently valid rewards.
+nh_odinstru_improve_knight_effect = {
+	clear_saved_scope = nh_training_result
+	clear_saved_scope = nh_training_xp
+	random_list = {
+		40 = {
+			trigger = {
+				OR = {
+					NOT = { has_trait = lifestyle_blademaster }
+					has_trait_xp = { trait = lifestyle_blademaster value < 100 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_trait = lifestyle_blademaster } }
+				add_trait = lifestyle_blademaster
+				save_scope_value_as = { name = nh_training_result value = 1 }
+			}
+			else = {
+				save_scope_value_as = {
+					name = nh_training_xp
+					value = {
+						value = 100
+						subtract = "has_trait_xp(lifestyle_blademaster)"
+						max = 25
+						min = 0
+					}
+				}
+				add_trait_xp = { trait = lifestyle_blademaster value = scope:nh_training_xp }
+				save_scope_value_as = { name = nh_training_result value = 2 }
+			}
+		}
+		1 = {
+			trigger = { NOT = { has_trait = faith_warrior } }
+			add_trait = faith_warrior
+			save_scope_value_as = { name = nh_training_result value = 3 }
+		}
+		9 = {
+			trigger = { NOT = { has_trait = holy_warrior } }
+			add_trait = holy_warrior
+			save_scope_value_as = { name = nh_training_result value = 6 }
+		}
+		30 = {
+			trigger = { NOT = { has_trait = berserker } }
+			add_trait = berserker
+			save_scope_value_as = { name = nh_training_result value = 4 }
+		}
+		20 = {
+			trigger = {
+				NOT = { has_trait = zealous }
+				NOT = { has_trait = cynical }
+			}
+			add_trait = zealous
+			save_scope_value_as = { name = nh_training_result value = 5 }
+		}
+	}
+}
+
+# Build candidates once and preserve each actual reward for the delayed report.
+nh_odinstru_train_knights_effect = {
+	nh_odinstru_clear_training_report_effect = yes
+	save_scope_as = nh_knight_training_ruler
+	every_in_list = { list = nh_knight_training_candidates remove_from_list = nh_knight_training_candidates }
+	every_knight = {
+		limit = { nh_odinstru_knight_eligible_trigger = { RULER = scope:nh_knight_training_ruler } }
+		add_to_list = nh_knight_training_candidates
+	}
+	random_in_list = {
+		list = nh_knight_training_candidates
+		remove_from_list = nh_knight_training_candidates
+		if = {
+			limit = { nh_odinstru_knight_eligible_trigger = { RULER = scope:nh_knight_training_ruler } }
+			nh_odinstru_improve_knight_effect = yes
+			if = {
+				limit = { exists = scope:nh_training_result }
+				add_prowess_skill = 5
+				save_scope_value_as = { name = nh_training_prowess_granted value = yes }
+				nh_odinstru_provision_knight_effect = yes
+				save_scope_as = nh_trained_knight_1
+				if = {
+					limit = { exists = scope:nh_training_new_weapon }
+					scope:nh_training_new_weapon = { save_scope_as = nh_training_weapon_1 }
+				}
+				if = {
+					limit = { exists = scope:nh_training_new_armor }
+					scope:nh_training_new_armor = { save_scope_as = nh_training_armor_1 }
+				}
+				save_scope_value_as = { name = nh_training_result_1 value = scope:nh_training_result }
+				if = {
+					limit = { exists = scope:nh_training_xp }
+					save_scope_value_as = { name = nh_training_xp_1 value = scope:nh_training_xp }
+				}
+			}
+		}
+	}
+	random_in_list = {
+		list = nh_knight_training_candidates
+		remove_from_list = nh_knight_training_candidates
+		if = {
+			limit = { nh_odinstru_knight_eligible_trigger = { RULER = scope:nh_knight_training_ruler } }
+			nh_odinstru_improve_knight_effect = yes
+			if = {
+				limit = { exists = scope:nh_training_result }
+				add_prowess_skill = 5
+				save_scope_value_as = { name = nh_training_prowess_granted value = yes }
+				nh_odinstru_provision_knight_effect = yes
+				save_scope_as = nh_trained_knight_2
+				if = {
+					limit = { exists = scope:nh_training_new_weapon }
+					scope:nh_training_new_weapon = { save_scope_as = nh_training_weapon_2 }
+				}
+				if = {
+					limit = { exists = scope:nh_training_new_armor }
+					scope:nh_training_new_armor = { save_scope_as = nh_training_armor_2 }
+				}
+				save_scope_value_as = { name = nh_training_result_2 value = scope:nh_training_result }
+				if = {
+					limit = { exists = scope:nh_training_xp }
+					save_scope_value_as = { name = nh_training_xp_2 value = scope:nh_training_xp }
+				}
+			}
+		}
+	}
+	random_in_list = {
+		list = nh_knight_training_candidates
+		remove_from_list = nh_knight_training_candidates
+		if = {
+			limit = { nh_odinstru_knight_eligible_trigger = { RULER = scope:nh_knight_training_ruler } }
+			nh_odinstru_improve_knight_effect = yes
+			if = {
+				limit = { exists = scope:nh_training_result }
+				add_prowess_skill = 5
+				save_scope_value_as = { name = nh_training_prowess_granted value = yes }
+				nh_odinstru_provision_knight_effect = yes
+				save_scope_as = nh_trained_knight_3
+				if = {
+					limit = { exists = scope:nh_training_new_weapon }
+					scope:nh_training_new_weapon = { save_scope_as = nh_training_weapon_3 }
+				}
+				if = {
+					limit = { exists = scope:nh_training_new_armor }
+					scope:nh_training_new_armor = { save_scope_as = nh_training_armor_3 }
+				}
+				save_scope_value_as = { name = nh_training_result_3 value = scope:nh_training_result }
+				if = {
+					limit = { exists = scope:nh_training_xp }
+					save_scope_value_as = { name = nh_training_xp_3 value = scope:nh_training_xp }
+				}
+			}
+		}
+	}
+	random_in_list = {
+		list = nh_knight_training_candidates
+		remove_from_list = nh_knight_training_candidates
+		if = {
+			limit = { nh_odinstru_knight_eligible_trigger = { RULER = scope:nh_knight_training_ruler } }
+			nh_odinstru_improve_knight_effect = yes
+			if = {
+				limit = { exists = scope:nh_training_result }
+				add_prowess_skill = 5
+				save_scope_value_as = { name = nh_training_prowess_granted value = yes }
+				nh_odinstru_provision_knight_effect = yes
+				save_scope_as = nh_trained_knight_4
+				if = {
+					limit = { exists = scope:nh_training_new_weapon }
+					scope:nh_training_new_weapon = { save_scope_as = nh_training_weapon_4 }
+				}
+				if = {
+					limit = { exists = scope:nh_training_new_armor }
+					scope:nh_training_new_armor = { save_scope_as = nh_training_armor_4 }
+				}
+				save_scope_value_as = { name = nh_training_result_4 value = scope:nh_training_result }
+				if = {
+					limit = { exists = scope:nh_training_xp }
+					save_scope_value_as = { name = nh_training_xp_4 value = scope:nh_training_xp }
+				}
+			}
+		}
+	}
+	random_in_list = {
+		list = nh_knight_training_candidates
+		remove_from_list = nh_knight_training_candidates
+		if = {
+			limit = { nh_odinstru_knight_eligible_trigger = { RULER = scope:nh_knight_training_ruler } }
+			nh_odinstru_improve_knight_effect = yes
+			if = {
+				limit = { exists = scope:nh_training_result }
+				add_prowess_skill = 5
+				save_scope_value_as = { name = nh_training_prowess_granted value = yes }
+				nh_odinstru_provision_knight_effect = yes
+				save_scope_as = nh_trained_knight_5
+				if = {
+					limit = { exists = scope:nh_training_new_weapon }
+					scope:nh_training_new_weapon = { save_scope_as = nh_training_weapon_5 }
+				}
+				if = {
+					limit = { exists = scope:nh_training_new_armor }
+					scope:nh_training_new_armor = { save_scope_as = nh_training_armor_5 }
+				}
+				save_scope_value_as = { name = nh_training_result_5 value = scope:nh_training_result }
+				if = {
+					limit = { exists = scope:nh_training_xp }
+					save_scope_value_as = { name = nh_training_xp_5 value = scope:nh_training_xp }
+				}
+			}
+		}
+	}
+	every_in_list = { list = nh_knight_training_candidates remove_from_list = nh_knight_training_candidates }
+	clear_saved_scope = nh_training_gear_owner
+	clear_saved_scope = nh_training_new_weapon
+	clear_saved_scope = nh_training_new_armor
+	clear_saved_scope = nh_knight_training_ruler
+	clear_saved_scope = nh_training_result
+	clear_saved_scope = nh_training_xp
+	if = {
+		limit = { is_ai = no OR = { exists = scope:nh_trained_knight_1 exists = scope:nh_trained_knight_2 exists = scope:nh_trained_knight_3 exists = scope:nh_trained_knight_4 exists = scope:nh_trained_knight_5 } }
+		trigger_event = { id = nh.2002 days = { 3 7 } }
+	}
+	nh_odinstru_clear_training_report_effect = yes
+}

@@ -58,12 +58,13 @@ nh_holy_conquest_cb = {
 
 	valid_to_start = {
 		nh_holy_raid_access_trigger = yes
+		nh_holy_raid_new_war_ready_trigger = yes
 	}
 
 	valid_to_start_display_regardless = {
 		custom_tooltip = {
 			text = nh_holy_raid_cooldown_tt
-			nh_holy_raid_cooldown_ready_trigger = yes
+			nh_holy_raid_new_war_ready_trigger = yes
 		}
 	}
 
@@ -72,7 +73,7 @@ nh_holy_conquest_cb = {
 	}
 
 	on_invalidated_desc = { desc = msg_invalidate_war_title }
-	on_invalidated = {}
+	on_invalidated = { nh_holy_raid_release_active_war_effect = yes }
 
 	cost = {
 		piety = {
@@ -97,6 +98,15 @@ nh_holy_conquest_cb = {
 
 	on_declaration = {
 		on_declared_war = yes
+		if = {
+			limit = { exists = scope:war exists = scope:defender.primary_title }
+			scope:war = {
+				set_variable = { name = nh_holy_raid_defender_title value = scope:defender.primary_title }
+			}
+			scope:defender.primary_title = {
+				set_variable = { name = nh_holy_raid_active_war value = scope:war }
+			}
+		}
 	}
 
 	on_victory_desc = {
@@ -146,6 +156,7 @@ nh_holy_conquest_cb = {
 			LOSER = scope:defender
 			FERVOR_LOSS = -5
 		}
+		nh_holy_raid_finish_realm_cooldown_effect = yes
 	}
 
 	on_white_peace_desc = {
@@ -191,6 +202,7 @@ nh_holy_conquest_cb = {
 		add_truce_white_peace_effect = yes
 
 		nh_holy_raid_white_peace_effect = yes
+		nh_holy_raid_finish_realm_cooldown_effect = yes
 	}
 
 	on_defeat_desc = {
@@ -258,6 +270,7 @@ nh_holy_conquest_cb = {
 			LOSER = scope:attacker
 			FERVOR_LOSS = -25
 		}
+		nh_holy_raid_finish_realm_cooldown_effect = yes
 	}
 
 	transfer_behavior = transfer

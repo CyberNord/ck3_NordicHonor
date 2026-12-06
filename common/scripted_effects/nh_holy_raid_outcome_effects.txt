@@ -73,7 +73,156 @@ nh_holy_raid_start_opponent_cooldown_effect = {
 			scope:defender = { is_alive = yes }
 		}
 		scope:attacker = {
-			add_to_variable_list = { name = nh_holy_raid_recent_targets target = scope:defender years = 1 }
+			add_to_variable_list = { name = nh_holy_raid_recent_targets target = scope:defender years = 5 }
+		}
+	}
+}
+
+# Release only this war's reservations, including a changed current primary title.
+nh_holy_raid_release_active_war_effect = {
+	if = {
+		limit = { exists = scope:war.var:nh_holy_raid_defender_title }
+		scope:war.var:nh_holy_raid_defender_title = {
+			if = {
+				limit = { exists = var:nh_holy_raid_active_war var:nh_holy_raid_active_war = scope:war }
+				remove_variable = nh_holy_raid_active_war
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:defender.primary_title }
+		scope:defender.primary_title = {
+			if = {
+				limit = { exists = var:nh_holy_raid_active_war var:nh_holy_raid_active_war = scope:war }
+				remove_variable = nh_holy_raid_active_war
+			}
+		}
+	}
+}
+
+# New regular outcomes mark original and current realm titles without a global scan.
+nh_holy_raid_finish_realm_cooldown_effect = {
+	if = {
+		limit = { exists = scope:war.var:nh_holy_raid_defender_title }
+		scope:war.var:nh_holy_raid_defender_title = {
+			set_variable = { name = nh_holy_raid_realm_cooldown value = yes years = 3 }
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:defender.primary_title
+			trigger_if = {
+				limit = { exists = scope:war.var:nh_holy_raid_defender_title }
+				NOT = { scope:defender.primary_title = scope:war.var:nh_holy_raid_defender_title }
+			}
+		}
+		scope:defender.primary_title = {
+			set_variable = { name = nh_holy_raid_realm_cooldown value = yes years = 3 }
+		}
+	}
+	nh_holy_raid_release_active_war_effect = yes
+}
+
+# CB resolution scope; the war-local marker prevents repeated prisoner rewards.
+nh_holy_raid_award_captives_effect = {
+	if = {
+		limit = {
+			exists = scope:war
+			exists = scope:nh_holy_raid_winner
+			exists = scope:nh_holy_raid_loser
+			scope:nh_holy_raid_winner = { is_alive = yes this = scope:attacker }
+			scope:nh_holy_raid_loser = { is_alive = yes }
+			scope:war = {
+				using_cb = nh_holy_conquest_cb
+				primary_attacker = scope:attacker
+				primary_defender = scope:defender
+				NOT = { has_variable = nh_holy_raid_captives_granted }
+			}
+		}
+		scope:war = { set_variable = nh_holy_raid_captives_granted }
+		clear_saved_scope = nh_holy_raid_captive
+		every_in_list = { list = nh_holy_raid_candidates remove_from_list = nh_holy_raid_candidates }
+		scope:nh_holy_raid_loser = {
+			faith = { save_scope_as = nh_holy_raid_captive_faith }
+			rite = { save_scope_as = nh_holy_raid_captive_rite }
+			culture = { save_scope_as = nh_holy_raid_captive_culture }
+			every_courtier = {
+				limit = { nh_holy_raid_real_captive_trigger = yes }
+				add_to_list = nh_holy_raid_candidates
+			}
+		}
+		save_scope_value_as = { name = nh_holy_raid_captive_count value = 0 }
+		while = {
+			count = 5
+			if = {
+				limit = { any_in_list = { list = nh_holy_raid_candidates } }
+				random_in_list = {
+					list = nh_holy_raid_candidates
+					limit = { nh_holy_raid_real_captive_trigger = yes }
+					weight = { base = 1 }
+					remove_from_list = nh_holy_raid_candidates
+					save_scope_as = nh_holy_raid_captive
+					nh_holy_raid_imprison_captive_effect = yes
+				}
+			}
+		}
+		while = {
+			count = 2
+			if = {
+				limit = { scope:nh_holy_raid_captive_count < 5 }
+				clear_saved_scope = nh_holy_raid_captive
+				create_character = {
+					gender_female_chance = 50
+					age = { integer_range = { min = 30 max = 50 } }
+					faith = scope:nh_holy_raid_captive_faith
+					rite = scope:nh_holy_raid_captive_rite
+					culture = scope:nh_holy_raid_captive_culture
+					dynasty = none
+					employer = scope:nh_holy_raid_winner
+					after_creation = { save_scope_as = nh_holy_raid_captive }
+				}
+				if = {
+					limit = {
+						exists = scope:nh_holy_raid_captive
+						scope:nh_holy_raid_captive = {
+							is_alive = yes
+							age >= 30
+							age <= 50
+							faith = scope:nh_holy_raid_captive_faith
+							rite = scope:nh_holy_raid_captive_rite
+							culture = scope:nh_holy_raid_captive_culture
+							has_dynasty = no
+						}
+					}
+					scope:nh_holy_raid_captive = { nh_holy_raid_imprison_captive_effect = yes }
+				}
+				else = { debug_log = "NordicHonor holy raid: captive creation or identity validation failed" }
+			}
+		}
+		every_in_list = { list = nh_holy_raid_candidates remove_from_list = nh_holy_raid_candidates }
+		clear_saved_scope = nh_holy_raid_captive
+		clear_saved_scope = nh_holy_raid_captive_faith
+		clear_saved_scope = nh_holy_raid_captive_rite
+		clear_saved_scope = nh_holy_raid_captive_culture
+		clear_saved_scope = nh_holy_raid_captive_count
+	}
+}
+
+# Character scope: selected captive. Native imprisonment keeps ordinary interactions available.
+nh_holy_raid_imprison_captive_effect = {
+	save_scope_as = nh_holy_raid_captive
+	scope:nh_holy_raid_winner = {
+		imprison = { target = scope:nh_holy_raid_captive type = dungeon }
+	}
+	if = {
+		limit = { NOT = { is_imprisoned_by = scope:nh_holy_raid_winner } }
+		debug_log = "NordicHonor holy raid: captive imprisonment failed"
+	}
+	if = {
+		limit = { exists = scope:nh_holy_raid_captive_count is_imprisoned_by = scope:nh_holy_raid_winner }
+		save_scope_value_as = {
+			name = nh_holy_raid_captive_count
+			value = { value = scope:nh_holy_raid_captive_count add = 1 }
 		}
 	}
 }

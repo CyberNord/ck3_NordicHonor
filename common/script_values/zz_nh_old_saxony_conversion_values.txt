@@ -400,4 +400,86 @@ court_chaplain_conversion_factors = {
 		}
 		multiply = { value = 1.3 desc = doctrine_parameter_nh_vighugr_foreign_conversion_bonus }
 	}
+	multiply = { value = nh_maintenance_conversion_multiplier desc = nh_conversion_heritage_factor }
+}
+
+# Current source rite follows the native conversion outcome; no persistent scopes are written.
+nh_maintenance_conversion_multiplier = {
+	value = 1
+	if = {
+		limit = {
+			exists = scope:councillor_liege.faith
+			exists = scope:councillor.faith
+			nh_conversion_uses_liege_rite_trigger = yes
+			exists = scope:councillor_liege.rite.faith
+			exists = scope:county.rite
+			exists = scope:county.faith
+		}
+		if = {
+			limit = {
+				scope:councillor_liege.rite.faith = { religion = religion:germanic_religion }
+				scope:county.faith = { religion = religion:germanic_religion }
+			}
+			multiply = 2
+		}
+		if = {
+			limit = {
+				scope:councillor_liege.rite = { rite_has_doctrine = special_faith_has_germanic_heritage }
+				scope:county.rite = { rite_has_doctrine = special_faith_has_germanic_heritage }
+			}
+			multiply = 2
+		}
+		if = {
+			limit = { scope:county.rite = { rite_has_doctrine = special_faith_stadfast_heritage } }
+			multiply = 0.5
+		}
+		if = {
+			limit = {
+				scope:councillor_liege.rite.faith = {
+					NOT = { religion = religion:germanic_religion }
+					has_doctrine_parameter = unreformed
+				}
+				scope:county.faith = { religion = religion:germanic_religion }
+			}
+			multiply = 0.25
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:councillor_liege.faith
+			exists = scope:councillor.faith
+			nh_conversion_uses_liege_rite_trigger = no
+			exists = scope:councillor.rite.faith
+			exists = scope:county.rite
+			exists = scope:county.faith
+		}
+		if = {
+			limit = {
+				scope:councillor.rite.faith = { religion = religion:germanic_religion }
+				scope:county.faith = { religion = religion:germanic_religion }
+			}
+			multiply = 2
+		}
+		if = {
+			limit = {
+				scope:councillor.rite = { rite_has_doctrine = special_faith_has_germanic_heritage }
+				scope:county.rite = { rite_has_doctrine = special_faith_has_germanic_heritage }
+			}
+			multiply = 2
+		}
+		if = {
+			limit = { scope:county.rite = { rite_has_doctrine = special_faith_stadfast_heritage } }
+			multiply = 0.5
+		}
+		if = {
+			limit = {
+				scope:councillor.rite.faith = {
+					NOT = { religion = religion:germanic_religion }
+					has_doctrine_parameter = unreformed
+				}
+				scope:county.faith = { religion = religion:germanic_religion }
+			}
+			multiply = 0.25
+		}
+	}
 }

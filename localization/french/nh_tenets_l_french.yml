@@ -1,9 +1,9 @@
 ﻿l_french:
  nh_tenet_vighugr_name:0 "Víghugr"
- nh_tenet_vighugr_desc:0 "La ferveur religieuse et l'ardeur au combat animent ceux qui considèrent la guerre comme un devoir sacré. Fermes dans leur foi et intrépides au combat, ils aspirent à une place au Valhöll."
+ nh_tenet_vighugr_desc:0 "Notre serment aux dieux nous porte sur le champ de bataille. Sous leur regard, nous tiendrons lorsque les boucliers se briseront et que nos compagnons tomberont. Puissent-ils nous trouver dignes lorsque s'ouvriront les portes du Valhalla."
  doctrine_parameter_nh_holy_raid_allowed:0 "Permet les guerres de pillage religieux lorsque le rite actuel possède Víghugr comme principe fondamental."
  doctrine_parameter_nh_forced_conversion_allowed:0 "Permet la conversion forcée lorsque le rite actuel possède Víghugr comme principe fondamental."
- doctrine_parameter_nh_elite_warriors_allowed:0 "Permet la décision « $nh_odinstru_raise_elite_warriors$ » lorsque le rite actuel possède Víghugr comme principe fondamental."
+ doctrine_parameter_nh_elite_warriors_allowed:0 "Permet « $nh_odinstru_raise_elite_warriors$ » et « $nh_odinstru_call_to_arms_decision$ » lorsque le rite actuel possède Víghugr comme principe fondamental."
  doctrine_parameter_nh_vighugr_foreign_conversion_bonus:0 "+30 % de vitesse de conversion des comtés de religion non germanique par le conseil du dirigeant."
  doctrine_parameter_nh_odins_call_available:0 "Permet la décision unique « Répondre à l'appel d'Odin »."
  nh_follow_odins_call_decision:0 "Répondre à l'appel d'Odin"
@@ -29,3 +29,4 @@
  nh_odins_call.0005.t:0 "Ma foi demeure"
  nh_odins_call.0005.desc:0 "Je soutiens le regard de l'oiseau noir et prononce les mots familiers de ma foi. Cette fois, ma voix ne tremble pas. Le corbeau incline la tête puis s'envole ; ses battements d'ailes s'effacent dans le crépuscule.\n\nJe reste encore près de la fenêtre ouverte. Les questions des dernières nuits ne se sont pas simplement tues. Mais je leur ai fait face au lieu de les repousser.\n\nQuand je reprends ma prière, je comprends mieux pourquoi je prononce ces mots."
  nh_odins_call.0005.accept:0 "Je connais ma voie."
+ nh_conversion_heritage_factor:0 "Rite et héritage"

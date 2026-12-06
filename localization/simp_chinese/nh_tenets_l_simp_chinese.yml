@@ -1,9 +1,9 @@
 ﻿l_simp_chinese:
  nh_tenet_vighugr_name:0 "Víghugr"
- nh_tenet_vighugr_desc:0 "宗教热忱与战斗意志激励着将战争视为神圣义务的人。他们信仰坚定，作战无畏，渴望在瓦尔哈拉占有一席之地。"
+ nh_tenet_vighugr_desc:0 "向诸神立下的誓言引领我们走上战场。在祂们的注视下，即使盾牌破碎、同伴倒下，我们也要坚守。愿英灵殿的大门敞开时，诸神认定我们无愧于此。"
  doctrine_parameter_nh_holy_raid_allowed:0 "当前仪式将Víghugr作为核心教义时，允许发动宗教劫掠战争。"
  doctrine_parameter_nh_forced_conversion_allowed:0 "当前仪式将Víghugr作为核心教义时，允许使用强制改信。"
- doctrine_parameter_nh_elite_warriors_allowed:0 "当前仪式将Víghugr作为核心教义时，允许使用“$nh_odinstru_raise_elite_warriors$”决议。"
+ doctrine_parameter_nh_elite_warriors_allowed:0 "当前仪式将Víghugr作为核心教义时，允许“$nh_odinstru_raise_elite_warriors$”和“$nh_odinstru_call_to_arms_decision$”决议。"
  doctrine_parameter_nh_vighugr_foreign_conversion_bonus:0 "统治者的内阁对非日耳曼宗教伯爵领的改信速度+30%。"
  doctrine_parameter_nh_odins_call_available:0 "解锁一生仅能完成一次的“响应奥丁的召唤”决议。"
  nh_follow_odins_call_decision:0 "响应奥丁的召唤"
@@ -29,3 +29,4 @@
  nh_odins_call.0005.t:0 "信仰坚定如初"
  nh_odins_call.0005.desc:0 "我迎着黑鸟的目光，念出自己信仰中熟悉的祷词。这一次，声音没有动摇。渡鸦偏了偏头，随后振翅飞起，翅声逐渐隐没在暮色里。\n\n我仍在敞开的窗边站了一会儿。那些夜里的疑问并没有自行消失，但我终于直面它们，而不再只是将它们推开。\n\n重新祈祷时，我更清楚自己为何要念出这些话。"
  nh_odins_call.0005.accept:0 "我知道自己的道路。"
+ nh_conversion_heritage_factor:0 "仪式与传承"

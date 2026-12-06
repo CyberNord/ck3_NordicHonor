@@ -1,0 +1,59 @@
+﻿# Character scope: kings and emperors, or independent dukes.
+nh_military_decision_rank_valid_trigger = {
+	OR = {
+		highest_held_title_tier = tier_kingdom
+		highest_held_title_tier = tier_empire
+		AND = {
+			highest_held_title_tier = tier_duchy
+			is_independent_ruler = yes
+		}
+	}
+}
+
+nh_military_decision_requirements_trigger = {
+	is_alive = yes
+	nh_military_decision_rank_valid_trigger = yes
+	custom_description = {
+		text = nh_military_noble_requirement
+		is_lowborn = no
+	}
+	any_held_title = { tier = tier_county }
+	is_at_war = no
+	piety_level >= 3
+	is_capable_adult = yes
+	is_imprisoned = no
+}
+
+nh_military_decision_actor_valid_trigger = {
+	nh_military_decision_requirements_trigger = yes
+	rite = { rite_has_parameter = nh_elite_warriors_allowed }
+}
+
+# Each decision writes only its own flag; both read the existing remaining timers.
+nh_military_decision_cooldown_ready_trigger = {
+	NOT = { has_character_flag = nh_elite_warriors_cooldown }
+	NOT = { has_character_flag = nh_call_to_arms_cooldown }
+}
+
+nh_odinstru_knight_has_valid_reward_trigger = {
+	OR = {
+		NOT = { has_trait = lifestyle_blademaster }
+		has_trait_xp = { trait = lifestyle_blademaster value < 100 }
+		NOT = { has_trait = faith_warrior }
+		NOT = { has_trait = holy_warrior }
+		NOT = { has_trait = berserker }
+		AND = {
+			NOT = { has_trait = zealous }
+			NOT = { has_trait = cynical }
+		}
+	}
+}
+
+# Knight scope; the caller supplies the current ruler without a preview-only saved scope.
+nh_odinstru_knight_eligible_trigger = {
+	is_alive = yes
+	is_capable_adult = yes
+	faith = $RULER$.faith
+	can_be_trained_as_knight_now_light_trigger = yes
+	nh_odinstru_knight_has_valid_reward_trigger = yes
+}

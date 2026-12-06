@@ -1,9 +1,9 @@
 ﻿l_german:
  nh_tenet_vighugr_name:0 "Víghugr"
- nh_tenet_vighugr_desc:0 "Religiöser Eifer und Kampfbereitschaft erfüllen jene, die Krieg als heilige Pflicht begreifen. Standhaft im Glauben und furchtlos im Kampf streben sie nach einem Platz in Valhalla."
+ nh_tenet_vighugr_desc:0 "Unser Eid an die Götter trägt uns auf das Schlachtfeld. Unter ihrem Blick wollen wir standhalten, wenn die Schilde brechen und die Gefährten fallen. Mögen sie uns würdig finden, wenn sich die Tore Valhallas öffnen."
  doctrine_parameter_nh_holy_raid_allowed:0 "Erlaubt religiöse Plünderungskriege, wenn der aktuelle Ritus Víghugr als Kern-Grundsatz besitzt."
  doctrine_parameter_nh_forced_conversion_allowed:0 "Erlaubt die Zwangsbekehrung, wenn der aktuelle Ritus Víghugr als Kern-Grundsatz besitzt."
- doctrine_parameter_nh_elite_warriors_allowed:0 "Erlaubt die Entscheidung „$nh_odinstru_raise_elite_warriors$“, wenn der aktuelle Ritus Víghugr als Kern-Grundsatz besitzt."
+ doctrine_parameter_nh_elite_warriors_allowed:0 "Erlaubt „$nh_odinstru_raise_elite_warriors$“ und „$nh_odinstru_call_to_arms_decision$“, wenn der aktuelle Ritus Víghugr als Kern-Grundsatz besitzt."
  doctrine_parameter_nh_vighugr_foreign_conversion_bonus:0 "+30 % Bekehrungsgeschwindigkeit für Grafschaften nichtgermanischer Religionen durch den Rat des Herrschers."
  doctrine_parameter_nh_odins_call_available:0 "Ermöglicht die einmalige Entscheidung „Odins Ruf folgen“."
  nh_follow_odins_call_decision:0 "Odins Ruf folgen"
@@ -29,3 +29,4 @@
  nh_odins_call.0005.t:0 "Mein Glaube steht fest"
  nh_odins_call.0005.desc:0 "Ich begegne dem Blick des schwarzen Vogels und spreche die vertrauten Worte meines Glaubens. Diesmal stockt meine Stimme nicht. Der Rabe legt den Kopf schief; dann hebt er ab, und sein Flügelschlag verliert sich in der Dämmerung.\n\nIch bleibe noch eine Weile am offenen Fenster stehen. Die Fragen der vergangenen Nächte sind nicht einfach verstummt. Doch ich habe ihnen standgehalten, statt sie nur von mir zu schieben.\n\nAls ich mich wieder meinem Gebet zuwende, weiß ich besser, weshalb ich diese Worte spreche."
  nh_odins_call.0005.accept:0 "Ich kenne meinen Weg."
+ nh_conversion_heritage_factor:0 "Ritus und Herkunft"
