@@ -39,8 +39,6 @@ Eminent sites can grant bonuses across their faith when the barony holder follow
 
 The locations combine regional historical associations with gameplay design. Historical notes distinguish documented evidence from later origin claims and broader regional connections.
 
-The new layouts are implemented; in-game checks of their display, control, and bonus activation remain open. See the [development status](UMSETZUNGSPLAN_1.20.1.2.md) and [open playtests](Spieletest_offen.md).
-
 ## Compatibility
 
 - **Achievement compatible**  
@@ -61,7 +59,7 @@ The new layouts are implemented; in-game checks of their display, control, and b
 
 - Design/Implementation: **CyberNord (Rudolf Garstenauer)**
 - AI assisted with translations, some grafical assets and during coding especially in automated tests.
-- **License (this repo):** MIT for showcased code snippets.  
+- **License (this repo):** MITNC-1.0 (MIT + NO CLAUDE License) for showcased code snippets.  
   *Note:* Paradox IP and game assets are **not** included in this repository.
 
 ## Links
