@@ -736,7 +736,7 @@ nh_rollos_adventure_decision = {
 	is_shown = {
 		has_playable_adventurer_dlc_trigger = yes
 		government_has_flag = government_is_landless_adventurer
-		OR = { is_ai = no current_date >= 905.1.1 }
+		OR = { is_ai = no current_date >= 870.1.1 }
 		is_lowborn = no
 		religion = religion:germanic_religion
 
@@ -797,7 +797,7 @@ nh_rollos_adventure_decision = {
 
 	effect = { nh_rollo_begin_adventure_effect = yes }
 
-	ai_potential = { current_date >= 905.1.1 prestige_level >= 2 }
+	ai_potential = { current_date >= 870.1.1 prestige_level >= 2 }
 
 	ai_will_do = {
 		base = 100
