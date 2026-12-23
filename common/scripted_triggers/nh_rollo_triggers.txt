@@ -1,6 +1,6 @@
 ﻿# Rollo's scripted event war
 nh_rollo_adventurer_eligible_trigger = {
-	has_dlc_feature = roads_to_power
+	has_playable_adventurer_dlc_trigger = yes
 	is_alive = yes
 	this = character:242
 	religion = religion:germanic_religion

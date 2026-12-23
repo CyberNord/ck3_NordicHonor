@@ -734,7 +734,7 @@ nh_rollos_adventure_decision = {
 
 
 	is_shown = {
-		has_dlc_feature = roads_to_power
+		has_playable_adventurer_dlc_trigger = yes
 		government_has_flag = government_is_landless_adventurer
 		OR = { is_ai = no current_date >= 905.1.1 }
 		is_lowborn = no
